@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khéo tay làm bánh sinh nhật</title>
+<meta name="claude:search" content="Trò chơi lớp học tiếng Trung 2 đội (今天队 Đội Hôm nay và 明天队 Đội Ngày mai) thi làm bánh kem sinh nhật tặng cô giáo Trương, màn hình ngang để chiếu. Hai đội thay phiên trả lời 10 câu trắc nghiệm về giờ, ngày tháng, thứ và sinh hoạt hằng ngày; mỗi câu đúng thêm một tầng bánh, dâu hoặc nến; đồng hồ tích tắc tính giờ, đội có tổng thời gian ít nhất thắng. Giao diện tiệm bánh pastel dễ thương với thỏ và chuột đầu bếp, chữ Hán kèm pinyin.">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#5A3E55;--soft:#A3879B;--a:#FF8FB1;--ad:#E5608A;--b:#8EC5FF;--bd:#5A93D6;--mint:#9EE3C8;--lem:#FFE59A;--lav:#D9C8FF;--cream:#FFF9F2;--green:#3DB878;--line:#F7D3E1}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#F6C9DA;color:var(--ink);font:20px/1.3 Calibri,"Lato",Carlito,sans-serif}
+.zh{font-family:SimSun,"Songti SC","Noto Serif SC",serif;font-weight:900}
+.py{font-family:Calibri,"Lato",Carlito,sans-serif;font-weight:700;color:#4F86C6}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:44px}
+button:focus-visible{outline:4px solid #FFC93C;outline-offset:3px}
+.stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden;border-radius:6px;
+ background:radial-gradient(circle at 12% 18%,#FFFFFF 0 60px,transparent 61px),radial-gradient(circle at 16% 15%,#FFFFFF 0 46px,transparent 47px),radial-gradient(circle at 86% 22%,#FFFFFF 0 54px,transparent 55px),radial-gradient(circle at 90% 18%,#FFFFFF 0 40px,transparent 41px),linear-gradient(180deg,#FFE3EE 0%,#FDEFF7 45%,#E6F1FF 100%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+<style>
+.spr{position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(circle,#FFB3C9 2.5px,transparent 3.5px) 0 0/70px 70px,
+ radial-gradient(circle,#A7D8FF 2.5px,transparent 3.5px) 35px 35px/70px 70px,
+ radial-gradient(circle,#FFE08A 2px,transparent 3px) 18px 52px/70px 70px;opacity:.7}
+.hearts{position:absolute;top:0;left:0;right:0;height:46px;z-index:2;pointer-events:none}
+.ribbon{position:absolute;left:50%;top:14px;translate:-50% 0;width:760px;height:112px;z-index:3;text-align:center}
+.ribbon svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ribbon .in{position:relative;padding-top:8px;line-height:1.05}
+.ribbon .zh{font-size:54px;color:#fff;letter-spacing:4px;text-shadow:0 3px 0 #E5608A}
+.ribbon .py{display:block;color:#FFF3F7;font-size:21px}
+.ribbon .vi{display:inline-block;margin-top:6px;font-weight:900;font-size:22px;color:#E5608A;background:#fff;border-radius:999px;padding:2px 16px;box-shadow:0 3px 0 #F7B6CB}
+.tag{position:absolute;top:22px;z-index:3;background:#fff;border-radius:26px;padding:8px 18px;line-height:1.15;box-shadow:0 5px 0 var(--line);text-align:center}
+.tag .zh{font-size:24px;color:#E5608A}.tag .py{font-size:15px}.tag small{display:block;font-weight:900;font-size:16px;color:var(--soft)}
+#tagL{left:24px;width:380px;rotate:-2deg}#tagR{right:24px;width:380px;rotate:2deg}
+.tag .ico{font-size:28px}
+</style>
+<div class="spr"></div>
+<svg class="hearts" id="hearts" viewBox="0 0 1600 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="ribbon"><svg viewBox="0 0 760 112" aria-hidden="true">
+  <path d="M0 30 L60 30 L40 62 L60 94 L0 94 Z" fill="#F7A6C0"/><path d="M760 30 L700 30 L720 62 L700 94 L760 94 Z" fill="#F7A6C0"/>
+  <path d="M50 14 Q380 -6 710 14 L710 100 Q380 80 50 100 Z" fill="#FF8FB1"/><path d="M50 14 Q380 -6 710 14" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
+  <div class="in"><span class="zh">巧手做蛋糕</span><span class="py">Qiǎoshǒu zuò dàngāo</span><span class="vi">Khéo tay làm bánh sinh nhật</span></div></div>
+<div class="tag" id="tagL"><span class="ico">🎁</span> <span class="zh">送给张老师的生日蛋糕</span><br><span class="py">Sòng gěi Zhāng lǎoshī de shēngrì dàngāo</span><small>Bánh sinh nhật tặng cô giáo Trương</small></div>
+<div class="tag" id="tagR"><span class="ico">📅</span> <span class="zh">十二月三号</span> <span class="py">shí'èr yuè sān hào</span><small>Ngày 3 tháng 12 · Sinh nhật cô giáo Trương 🎉</small></div>
+
+<style>
+.team{position:absolute;top:150px;width:390px;height:624px;background:var(--cream);border-radius:40px;padding:10px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;border:5px dashed var(--line);transition:transform .3s,box-shadow .3s,border-color .3s}
+#ta{left:22px}#tb{right:22px}
+.team.on{transform:scale(1.02);border-style:solid}
+#ta.on{border-color:var(--a);box-shadow:0 0 0 8px rgba(255,143,177,.25),0 14px 0 -4px var(--a)}
+#tb.on{border-color:var(--b);box-shadow:0 0 0 8px rgba(142,197,255,.3),0 14px 0 -4px var(--b)}
+.thead{display:flex;align-items:center;gap:10px}
+.thead svg{width:84px;height:84px;flex:none}
+.team.on .thead svg{animation:hop .8s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-6px) rotate(-4deg)}}
+.tname{line-height:1.1}
+.tname .zh{font-size:38px}
+#ta .tname .zh{color:var(--ad)}#tb .tname .zh{color:var(--bd)}
+.tname .vi{font-size:18px;font-weight:700;color:var(--soft)}
+.clock{font:900 42px/1 Calibri,"Lato",sans-serif;font-variant-numeric:tabular-nums;padding:6px 22px;border-radius:999px;background:#fff;border:4px solid var(--line);color:var(--ink)}
+#ta .clock.run{border-color:var(--a);color:var(--ad);animation:pulse 1s ease-in-out infinite}
+#tb .clock.run{border-color:var(--b);color:var(--bd);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.plus{font-weight:900;color:#E5608A;height:22px;font-size:19px}
+.cake{width:340px;height:360px;margin-top:10px}
+.cake svg{width:100%;height:100%;overflow:visible}
+.cake .L{opacity:0}
+.cake .L.show{opacity:1;animation:drop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes drop{from{transform:translateY(-260px);opacity:0}60%{opacity:1}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(.85,1.12) rotate(4deg)}}
+.steps{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.steps li{display:flex;flex-direction:column;align-items:center;padding:4px 2px;border-radius:16px;background:#fff;border:2px solid var(--line);line-height:1.05;text-align:center}
+.steps li .zh{font-size:19px;white-space:nowrap}.steps li .py{font-size:12px;white-space:nowrap}
+.steps li.got{background:#E6FAF0;border-color:var(--mint)}
+.steps li.got::after{content:"♥";color:#FF6F9C;font-weight:900;font-size:15px}
+</style>
+<section class="team" id="ta">
+  <div class="thead"><svg id="mascA" viewBox="0 0 100 100"></svg><div class="tname"><span class="zh">今天队</span><br><span class="py" style="font-size:22px">Jīntiān duì</span><br><span class="vi">Đội Hôm nay ☀️</span></div></div>
+  <div class="clock" id="ca">00:00.0</div>
+  <div class="plus" id="pa"></div>
+  <div class="cake" id="cakea"></div>
+</section>
+<section class="team" id="tb">
+  <div class="thead"><svg id="mascB" viewBox="0 0 100 100"></svg><div class="tname"><span class="zh">明天队</span><br><span class="py" style="font-size:22px">Míngtiān duì</span><br><span class="vi">Đội Ngày mai 🌙</span></div></div>
+  <div class="clock" id="cb">00:00.0</div>
+  <div class="plus" id="pb"></div>
+  <div class="cake" id="cakeb"></div>
+</section>
+
+<style>
+.center{position:absolute;top:142px;left:428px;width:744px;height:720px;display:flex;flex-direction:column;gap:12px}
+.status{display:flex;align-items:center;justify-content:center;gap:14px;height:46px}
+.turn{font-weight:900;font-size:24px;padding:5px 20px;border-radius:999px;color:#fff;background:var(--a);white-space:nowrap;box-shadow:0 4px 0 var(--ad)}
+.turn.b{background:var(--b);box-shadow:0 4px 0 var(--bd)}
+.prog{display:flex;gap:6px;font-size:20px;line-height:1}
+.prog i{font-style:normal;color:#F2CBD9}
+.prog i.a{color:var(--a)}.prog i.b{color:var(--b)}
+.prog i.now{animation:hop .8s infinite;color:#E5608A}
+.stepcard{height:128px;display:flex;align-items:center;gap:20px;background:#fff;border-radius:30px;padding:8px 24px;border:4px solid var(--line);position:relative}
+.stepcard::before{content:"";position:absolute;top:-12px;left:86%;width:110px;height:26px;translate:-50% 0;background:rgba(255,229,154,.85);rotate:-3deg;border-radius:4px}
+.stepcard svg{height:106px;width:140px;flex:none;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.stepcard .lab small{display:block;font-weight:900;font-size:19px;color:var(--soft)}
+.stepcard .lab .zh{font-size:46px;color:#E5608A}
+.stepcard .lab .py{font-size:24px;margin-left:10px}
+.stepcard .lab .vi{display:block;font-weight:900;font-size:22px}
+.q{flex:1;background:#fff;border-radius:40px;padding:22px 24px;display:flex;flex-direction:column;gap:16px;position:relative;border:6px solid var(--a);box-shadow:0 0 0 10px rgba(255,143,177,.22),0 12px 0 rgba(229,96,138,.35)}
+.q.b{border-color:var(--b);box-shadow:0 0 0 10px rgba(142,197,255,.28),0 12px 0 rgba(90,147,214,.35)}
+.qno{position:absolute;top:-22px;left:50%;translate:-50% 0;background:#FFD166;color:#7A4A10;font-weight:900;font-size:22px;padding:4px 20px;border-radius:999px;box-shadow:0 4px 0 #E0A83A;white-space:nowrap}
+.ask{text-align:center;min-height:220px;gap:4px;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.15}
+.ask .vi{font-weight:900;font-size:32px;color:var(--soft)}
+.ask .zh{font-size:46px;line-height:1.12;white-space:nowrap;max-width:100%}
+.ask .py{font-size:54px;line-height:1.1;white-space:nowrap;max-width:100%}
+.ask .mean{max-width:100%;font-size:40px;font-weight:900;color:#2E9E6B;white-space:nowrap}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1}
+.opt{border:4px solid transparent;border-radius:28px;padding:10px 18px 8px 22px;text-align:left;position:relative;display:flex;flex-direction:column;justify-content:center;color:var(--ink);transition:transform .15s;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.opt:nth-child(1){background:#FFE6EE}.opt:nth-child(2){background:#E2F7EE}.opt:nth-child(3){background:#FFF5D6}.opt:nth-child(4){background:#EEE7FF}
+.opt:hover{transform:translateY(-3px) rotate(-.5deg)}
+.opt .k{position:absolute;left:-8px;top:-12px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:900;border:3px solid currentColor}
+.opt .zh{font-size:36px;line-height:1.1;white-space:nowrap}.opt .py{font-size:48px;line-height:1.08;white-space:nowrap}
+.opt .vi{font-weight:900;font-size:44px;white-space:nowrap}
+.opt.bad{border-color:#FF6F7F;animation:shake .45s;opacity:.55;cursor:not-allowed}
+.opt.bad::after{content:"✗";position:absolute;right:-8px;top:-14px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;border:3px solid #FF6F7F;font-size:26px;color:#FF6F7F;font-weight:900}
+.opt.good{border-color:var(--green);background:#D8F5E6!important}
+.opt.good::after{content:"♥";position:absolute;right:-8px;top:-14px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;border:3px solid var(--green);font-size:26px;color:#FF6F9C;animation:hop .6s infinite}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.q.paused::after{content:"⏸ Đang tạm dừng";position:absolute;inset:0;border-radius:30px;background:rgba(255,255,255,.92);display:grid;place-items:center;font-weight:900;font-size:40px;color:var(--soft)}
+.floater{position:fixed;font-weight:900;font-size:40px;color:#E5608A;pointer-events:none;animation:up 1.1s forwards;z-index:70;text-shadow:0 2px 0 #fff}
+@keyframes up{to{transform:translateY(-80px);opacity:0}}
+.ctl{position:absolute;left:22px;top:790px;width:390px;height:68px;display:flex;gap:12px;z-index:5}
+.ctl button{flex:1;min-height:68px;font-weight:900;font-size:27px;color:#fff;background:var(--green);box-shadow:0 6px 0 #2A8E5A}
+.ctl button.sec{background:#C9A9BC;box-shadow:0 6px 0 #9E7F92}
+.ctl button[hidden]{display:none}
+.ctl button:active{translate:0 3px;box-shadow:none}
+.tools{position:absolute;right:22px;top:790px;width:390px;height:68px;display:flex;gap:12px;z-index:5}
+.tools button{flex:1;background:#fff;color:var(--ink);font-weight:700;font-size:20px;border:3px solid var(--line)}
+.wish{position:absolute;left:432px;top:786px;width:736px;height:76px;background:#fff;border-radius:999px;border:4px solid var(--line);display:flex;align-items:center;justify-content:center;gap:12px;line-height:1.1;text-align:center;overflow:hidden}
+.wish .zh{font-size:26px;color:#E5608A}.wish .py{font-size:16px}
+.wish .ic{font-size:30px}
+</style>
+<div class="ctl"><button class="sec" id="pause">⏸ Tạm dừng</button><button id="next" hidden>Câu tiếp ▶</button></div>
+<div class="tools"><button id="mute">🔊 Âm thanh</button><button id="full">⛶ Toàn màn hình</button></div>
+<section class="center">
+  <div class="status"><span class="turn" id="turn"></span><div class="prog" id="prog"></div></div>
+  <div class="q" id="qbox"><div class="qno">Câu <span id="qn">1</span>/10</div><div class="ask" id="ask"></div><div class="opts" id="opts"></div></div>
+</section>
+
+<style>
+.ov{position:absolute;inset:0;background:rgba(255,214,230,.75);backdrop-filter:blur(3px);display:grid;place-items:center;z-index:50}
+.ov[hidden]{display:none}
+.panel{background:#fff;border-radius:44px;padding:26px 40px;width:1040px;text-align:center;border:6px solid var(--line);box-shadow:0 14px 0 rgba(229,96,138,.25);position:relative}
+.panel h2{margin:0;font-size:74px;line-height:1.05;color:#E5608A}
+.panel .py.big{font-size:28px}
+.panel p{font-size:25px;margin:8px 0}
+.rules{text-align:left;display:grid;gap:8px;margin:14px 0;padding:0;list-style:none}
+.rules li{display:flex;gap:14px;align-items:flex-start;font-size:23px;background:#FFF7FA;border-radius:20px;padding:8px 14px}
+.rules b.n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--a);display:grid;place-items:center;color:#fff}
+.go{padding:0 42px;font-weight:900;font-size:30px;color:#fff;background:var(--green);box-shadow:0 6px 0 #2A8E5A;min-height:68px}
+.go.a{background:var(--a);box-shadow:0 6px 0 var(--ad)}.go.b{background:var(--b);box-shadow:0 6px 0 var(--bd)}
+.rteam{font-size:52px;font-weight:900;margin:6px 0;display:flex;align-items:center;justify-content:center;gap:14px}
+.rteam svg{width:110px;height:110px}
+.endt{line-height:1.15}
+.endt .zh{font-size:60px;color:#E5608A}
+.endt .py{font-size:27px}
+.endt .vi{font-size:26px;font-weight:900}
+.endw{margin-top:6px;background:#FFF7FA;border-radius:22px;padding:6px 12px;line-height:1.2}
+.endw .zh{font-size:30px;color:#E5608A}.endw .py{font-size:19px}.endw .vi{font-size:19px;font-weight:700;display:block}
+.cakes{display:flex;gap:40px;justify-content:center;margin:20px 0 14px}
+.ec{width:420px;border-radius:30px;padding:12px;color:#fff;position:relative}
+.ec.a{background:var(--a)}.ec.b{background:var(--b)}
+.ec.win{box-shadow:0 0 0 7px #FFD166;animation:shine 1.8s ease-in-out infinite}
+@keyframes shine{50%{box-shadow:0 0 0 7px #FFE89A,0 0 34px rgba(255,209,102,.9)}}
+.ec .mini{background:#fff;border-radius:22px;height:200px;display:grid;place-items:center}
+.ec .mini svg{height:188px;width:auto;overflow:visible}
+.ec .nm .zh{font-size:30px;color:#fff}.ec .nm .py{color:#FFF6E0}
+.ec .t{font:900 38px/1.1 Calibri,"Lato",sans-serif;font-variant-numeric:tabular-nums}
+.ec small{display:block;font-size:17px}
+.ec .badge{position:absolute;top:-22px;left:50%;translate:-50% 0;background:#FFD166;color:#7A4A10;border-radius:999px;padding:4px 16px;font-weight:900;font-size:18px;white-space:nowrap;box-shadow:0 3px 0 #E0A83A}
+.ec .badge .zh{font-size:21px}
+.cf{position:absolute;top:-30px;width:14px;height:14px;z-index:60;pointer-events:none;animation:fall linear forwards;border-radius:3px}
+.cf.h{background:none!important;width:auto;height:auto;font-size:22px}
+@keyframes fall{to{transform:translateY(980px) rotate(540deg)}}
+</style>
+<div class="ov" id="start"><div class="sp">
+  <div class="sp-top"><svg class="sp-m" viewBox="0 0 100 100" id="spA"></svg>
+    <div class="sp-title"><span class="zh">巧手做蛋糕</span><span class="py">Qiǎoshǒu zuò dàngāo</span><span class="vi">Khéo tay làm bánh sinh nhật</span></div>
+    <svg class="sp-m" viewBox="0 0 100 100" id="spB"></svg></div>
+  <div class="sp-story">🎁 Hôm nay hai đội cùng làm bánh kem tặng sinh nhật cô giáo Trương <span class="zh">张老师</span> <span class="py">Zhāng lǎoshī</span> · <span class="zh">十二月三号</span> <span class="py">shí'èr yuè sān hào</span> 🎂</div>
+  <div class="sp-cards">
+    <div class="sc c1"><div class="ic"><svg viewBox="0 0 200 100" id="spT"></svg></div><b>2 đội thi tài</b><span><span class="zh">今天队</span> <span class="py">Jīntiān duì</span><br>🆚<br><span class="zh">明天队</span> <span class="py">Míngtiān duì</span></span><small>Thay phiên, mỗi đội 5 câu</small></div>
+    <div class="sc c2"><div class="ic"><svg viewBox="0 0 320 340" id="spC"></svg></div><b>Đúng là có bánh</b><span>3 tầng bánh<br>→ dâu tây 🍓<br>→ nến 🕯️</span><small>Mỗi câu đúng thêm 1 bước</small></div>
+    <div class="sc c3"><div class="ic big">⏱️</div><b>Nhanh tay lên!</b><span>Đồng hồ chỉ chạy<br>trong lượt của đội</span><small>Sai: cộng thêm 5 giây</small></div>
+    <div class="sc c4"><div class="ic big">🏆</div><b>Thợ bánh khéo tay</b><span>Tổng thời gian<br>ít nhất thì thắng!</span><small><span class="zh">巧手冠军</span> qiǎoshǒu guànjūn</small></div>
+  </div>
+  <button class="go" id="begin">🧁 Bắt đầu làm bánh ▶</button>
+</div></div>
+<style>
+.sp{width:1300px;background:#fff;border-radius:50px;padding:26px 40px 30px;border:6px solid var(--line);box-shadow:0 16px 0 rgba(229,96,138,.25);text-align:center;position:relative;
+ background-image:radial-gradient(circle,#FFE3EE 3px,transparent 4px);background-size:36px 36px}
+.sp-top{display:flex;align-items:center;justify-content:center;gap:26px}
+.sp-m{width:130px;height:130px;animation:hop 1.2s ease-in-out infinite}
+#spB{animation-delay:-.6s}
+.sp-title{background:var(--a);color:#fff;border-radius:40px;padding:10px 46px 14px;line-height:1.05;box-shadow:0 8px 0 var(--ad);rotate:-1.5deg}
+.sp-title .zh{display:block;font-size:68px;letter-spacing:6px;text-shadow:0 3px 0 var(--ad)}
+.sp-title .py{display:block;color:#FFF3F7;font-size:26px}
+.sp-title .vi{display:inline-block;margin-top:8px;background:#fff;color:var(--ad);font-weight:900;font-size:24px;border-radius:999px;padding:2px 18px}
+.sp-story{margin:22px auto 18px;font-size:24px;font-weight:700;background:#FFF7FA;border:3px dashed var(--line);border-radius:999px;padding:8px 22px;display:inline-block}
+.sp-story .zh{color:#E5608A}
+.sp-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:24px}
+.sc{border-radius:32px;padding:14px 12px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 7px 0 rgba(0,0,0,.08);position:relative}
+.sc::before{content:attr(data-n);position:absolute}
+.sc.c1{background:#FFE6EE}.sc.c2{background:#FFF5D6}.sc.c3{background:#E2F7EE}.sc.c4{background:#EEE7FF}
+.sc .ic{height:110px;display:grid;place-items:center}
+.sc .ic svg{height:110px;width:auto;overflow:visible}
+.sc .ic.big{font-size:84px;line-height:1}
+.sc b{font-size:28px;color:var(--ink)}
+.sc span{font-size:22px;line-height:1.25}
+.sc small{font-size:18px;font-weight:700;color:var(--soft);background:#fff;border-radius:999px;padding:3px 12px}
+.sc:nth-child(odd){rotate:-1.5deg}.sc:nth-child(even){rotate:1.5deg}
+#begin{font-size:34px;min-height:76px;padding:0 54px}
+</style>
+<div class="ov" id="ready" hidden><div class="panel">
+  <p style="font-size:30px;font-weight:900">Câu <b id="rq">1</b>/10</p>
+  <div class="rteam" id="rteam"></div>
+  <p>Sẵn sàng chưa? Đồng hồ chạy khi bấm nút.</p>
+  <button class="go" id="goq">Bắt đầu lượt ▶</button>
+</div></div>
+<div class="ov" id="end" hidden><div class="panel" style="width:1140px">
+  <div class="endt"><span class="zh">张老师，生日快乐！</span><br><span class="py">Zhāng lǎoshī, shēngrì kuàilè!</span> · <span class="vi">Chúc mừng sinh nhật cô giáo Trương!</span></div>
+  <div class="endw"><span class="zh">祝张老师天天开心，身体健康，工作顺利！</span><br><span class="py">Zhù Zhāng lǎoshī tiāntiān kāixīn, shēntǐ jiànkāng, gōngzuò shùnlì!</span><span class="vi">Chúc cô giáo Trương ngày nào cũng vui vẻ, mạnh khỏe, công việc thuận lợi!</span></div>
+  <div class="cakes" id="cakes"></div>
+  <button class="go" id="again">Chơi lại ↻</button>
+</div></div>
+
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+const fit=()=>{window.__s=Math.min(innerWidth/1600,innerHeight/900);stage.style.setProperty('--s',window.__s)};
+addEventListener('resize',fit);fit();
+const COLS=['#FF8FB1','#FFD166','#8EC5FF','#9EE3C8','#D9C8FF','#FFB3A7'];
+$('hearts').innerHTML='<path d="M0 4 Q800 30 1600 4" stroke="#F2B8CB" stroke-width="2" fill="none"/>'+Array.from({length:32},(_,i)=>{const x=i*50+25,y=8+Math.sin((i+.5)/32*Math.PI)*13;return `<path transform="translate(${x} ${y}) scale(.9)" d="M0 6 C-10 -4 -14 6 0 16 C14 6 10 -4 0 6Z" fill="${COLS[i%6]}"/>`}).join('');
+const BUNNY=`<ellipse cx="34" cy="24" rx="9" ry="22" fill="#fff" stroke="#F2B8CB" stroke-width="3"/><ellipse cx="34" cy="26" rx="4" ry="15" fill="#FFC2D4"/><ellipse cx="66" cy="24" rx="9" ry="22" fill="#fff" stroke="#F2B8CB" stroke-width="3"/><ellipse cx="66" cy="26" rx="4" ry="15" fill="#FFC2D4"/>
+<circle cx="50" cy="62" r="30" fill="#fff" stroke="#F2B8CB" stroke-width="3"/><g fill="#fff" stroke="#E8D3DC" stroke-width="2"><circle cx="43" cy="28" r="9"/><circle cx="57" cy="28" r="9"/><circle cx="50" cy="22" r="10"/></g><rect x="40" y="31" width="20" height="9" rx="3" fill="#fff" stroke="#E8D3DC" stroke-width="2"/>
+<circle cx="40" cy="62" r="4.5" fill="#5A3E55"/><circle cx="60" cy="62" r="4.5" fill="#5A3E55"/><circle cx="41.5" cy="60.5" r="1.6" fill="#fff"/><circle cx="61.5" cy="60.5" r="1.6" fill="#fff"/>
+<ellipse cx="32" cy="72" rx="6" ry="3.5" fill="#FFB3C9"/><ellipse cx="68" cy="72" rx="6" ry="3.5" fill="#FFB3C9"/><path d="M47 69 L53 69 L50 73Z" fill="#FF8FB1"/><path d="M45 76 Q50 81 55 76" fill="none" stroke="#5A3E55" stroke-width="2.5" stroke-linecap="round"/>`;
+const MOUSE=`<circle cx="22" cy="42" r="17" fill="#C9CDD8"/><circle cx="22" cy="42" r="10" fill="#FFC2D4"/><circle cx="78" cy="42" r="17" fill="#C9CDD8"/><circle cx="78" cy="42" r="10" fill="#FFC2D4"/>
+<ellipse cx="50" cy="64" rx="30" ry="28" fill="#DDE1EA"/><g fill="#fff" stroke="#D9D2DC" stroke-width="2"><circle cx="38" cy="22" r="11"/><circle cx="62" cy="22" r="11"/><circle cx="50" cy="15" r="12"/></g><rect x="35" y="25" width="30" height="11" rx="3" fill="#fff" stroke="#D9D2DC" stroke-width="2"/>
+<circle cx="40" cy="61" r="4.5" fill="#5A3E55"/><circle cx="60" cy="61" r="4.5" fill="#5A3E55"/><circle cx="41.5" cy="59.5" r="1.6" fill="#fff"/><circle cx="61.5" cy="59.5" r="1.6" fill="#fff"/>
+<circle cx="50" cy="70" r="4" fill="#FF8FB1"/><path d="M45 76 Q50 80 55 76" fill="none" stroke="#5A3E55" stroke-width="2.5" stroke-linecap="round"/>
+<g stroke="#9AA0B0" stroke-width="1.6" stroke-linecap="round"><path d="M36 70 L22 67 M36 73 L22 76 M64 70 L78 67 M64 73 L78 76"/></g>
+<ellipse cx="31" cy="74" rx="5" ry="3" fill="#FFB3C9"/><ellipse cx="69" cy="74" rx="5" ry="3" fill="#FFB3C9"/>`;
+const MASC={a:BUNNY,b:MOUSE};$('mascA').innerHTML=BUNNY;$('mascB').innerHTML=MOUSE;$('spA').innerHTML=BUNNY;$('spB').innerHTML=MOUSE;$('spT').innerHTML=`<g transform="translate(0 0)">${BUNNY}</g><g transform="translate(100 0)">${MOUSE}</g>`;
+
+/* ---------- cake drawing ---------- */
+const drip=(x,y,w,c)=>{let d=`M${x} ${y} H${x+w} V${y+10}`;const n=Math.round(w/26);for(let i=n;i>0;i--){const x1=x+w*i/n,x0=x+w*(i-1)/n,h=i%2?22:12;d+=` Q${x1} ${y+h} ${(x0+x1)/2} ${y+h} Q${x0} ${y+h} ${x0} ${y+10}`}return `<path d="${d} Z" fill="${c}"/>`};
+const tier=(x,y,w,h,c,dark,cream)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${c}"/><rect x="${x}" y="${y+h-14}" width="${w}" height="14" rx="7" fill="${dark}" opacity=".35"/>${drip(x-2,y,w+4,cream)}${Array.from({length:Math.floor(w/34)},(_,i)=>`<circle cx="${x+20+i*34}" cy="${y+h-26}" r="5" fill="#fff" opacity=".8"/>`).join('')}`;
+const berry=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -12 C12 -14 16 0 0 16 C-16 0 -12 -14 0 -12Z" fill="#E8344E"/><path d="M-8 -12 L0 -6 L8 -12 L4 -17 L0 -13 L-4 -17Z" fill="#3FAE5A"/><g fill="#FFE07A"><circle cx="-4" cy="-3" r="1.4"/><circle cx="4" cy="0" r="1.4"/><circle cx="0" cy="6" r="1.4"/></g></g>`;
+const candle=(x,c)=>`<rect x="${x-6}" y="56" width="12" height="52" rx="4" fill="${c}"/><path d="M${x-6} 66 L${x+6} 74 M${x-6} 82 L${x+6} 90 M${x-6} 98 L${x+6} 106" stroke="#fff" stroke-width="3"/><path class="flame" d="M${x} 30 C${x+10} 42 ${x+8} 54 ${x} 54 C${x-8} 54 ${x-10} 42 ${x} 30Z" fill="#FFB020"/><circle cx="${x}" cy="47" r="3.5" fill="#FFF3B0"/>`;
+function cakeSVG(p){
+  return `<svg viewBox="0 0 320 340" aria-hidden="true">
+  <ellipse cx="160" cy="326" rx="150" ry="13" fill="#fff" stroke="${p.plate}" stroke-width="5"/>
+  <g class="L" data-l="0">${tier(32,236,256,80,p.t1,p.d1,p.cream)}
+    <ellipse cx="128" cy="282" rx="7" ry="9" fill="#5A3E3B"/><ellipse cx="192" cy="282" rx="7" ry="9" fill="#5A3E3B"/><circle cx="130" cy="279" r="2.5" fill="#fff"/><circle cx="194" cy="279" r="2.5" fill="#fff"/>
+    <path d="M150 294 Q160 304 170 294" fill="none" stroke="#5A3E3B" stroke-width="4" stroke-linecap="round"/><ellipse cx="108" cy="298" rx="11" ry="6" fill="#FF8FA8" opacity=".8"/><ellipse cx="212" cy="298" rx="11" ry="6" fill="#FF8FA8" opacity=".8"/></g>
+  <g class="L" data-l="1">${tier(62,170,196,70,p.t2,p.d2,p.cream)}</g>
+  <g class="L" data-l="2">${tier(94,110,132,64,p.t3,p.d3,p.cream)}</g>
+  <g class="L" data-l="3">${berry(110,110,1.05)}${berry(210,110,1.05)}${berry(72,172,.95)}${berry(248,172,.95)}${berry(44,238,.95)}${berry(276,238,.95)}${berry(160,114,.9)}</g>
+  <g class="L" data-l="4">${candle(126,'#7AC7F0')}${candle(160,'#FF8FB1')}${candle(194,'#9CE0B0')}</g></svg>`;
+}
+const PAL={a:{t1:'#FFB3C9',d1:'#E86A92',t2:'#FFF1C2',d2:'#E0B84E',t3:'#FFD3E2',d3:'#E86A92',cream:'#FFFFFF',plate:'#FF8FB1'},
+           b:{t1:'#BFE0FF',d1:'#5A93D6',t2:'#E3D6FF',d2:'#8E78D6',t3:'#D6F2E6',d3:'#3DB878',cream:'#FFFFFF',plate:'#8EC5FF'}};
+setTimeout(()=>{const c=document.getElementById('spC');if(c)c.outerHTML=cakeSVG(PAL.a).replaceAll('class="L"','class="L show"').replace('<svg ','<svg id="spC" ')},0);
+const STEPS=[{zh:'第一层',py:'dì yī céng',vi:'Tầng thứ nhất'},{zh:'第二层',py:'dì èr céng',vi:'Tầng thứ hai'},{zh:'第三层',py:'dì sān céng',vi:'Tầng thứ ba'},{zh:'草莓',py:'cǎoméi',vi:'Dâu tây'},{zh:'蜡烛',py:'làzhú',vi:'Nến'}];
+const STEPIMG=[`<g transform="translate(-5 -150) scale(.5)">${tier(32,236,256,80,'#FFB3C9','#E86A92','#fff')}</g>`,`<g transform="translate(-15 -110) scale(.58)">${tier(62,170,196,70,'#FFE3A3','#E0A82E','#fff')}</g>`,
+ `<g transform="translate(-50 -85) scale(.72)">${tier(94,110,132,64,'#FFC9DA','#E86A92','#fff')}</g>`,`${berry(45,62,2.2)}${berry(105,62,2.2)}`,`<g transform="translate(-85 -8) scale(1)">${candle(126,'#7AC7F0')}${candle(160,'#FF8FB1')}${candle(194,'#9CE0B0')}</g>`];
+
+/* ---------- question bank ---------- */
+const Z=(zh,py)=>({zh,py}),V=vi=>({vi});
+const VOC=[['上午','shàngwǔ','buổi sáng'],['下午','xiàwǔ','buổi chiều'],['现在','xiànzài','bây giờ'],['生日','shēngrì','sinh nhật'],['星期','xīngqī','tuần, thứ'],['起床','qǐchuáng','thức dậy'],
+ ['洗澡','xǐzǎo','tắm'],['早饭','zǎofàn','bữa sáng'],['上课','shàngkè','vào học, lên lớp'],['睡觉','shuìjiào','ngủ'],['半','bàn','rưỡi'],['刻','kè','15 phút (một khắc)'],['月','yuè','tháng'],['没有','méiyǒu','không có'],['我们','wǒmen','chúng tôi'],['点','diǎn','giờ'],['几','jǐ','mấy'],['吃','chī','ăn'],['课','kè','tiết học'],['时候','shíhou','lúc, khi'],['下课','xiàkè','tan học'],['看电视','kàn diànshì','xem tivi'],['号','hào','ngày (trong tháng)'],['分','fēn','phút'],['有','yǒu','có']];
+const VI_X=['ăn trưa','tối nay','năm nay','đồng hồ','ngày lễ','cuối tuần','buổi trưa','đi chơi','uống nước'];
+const ZH_X=[['晚上','wǎnshang'],['喝水','hē shuǐ'],['电话','diànhuà'],['中午','zhōngwǔ'],['年','nián'],['分钟','fēnzhōng'],['周末','zhōumò']];
+const DQ=[
+ ['你几点 ＿＿ 早饭？','Nǐ jǐ diǎn ___ zǎofàn?','Mấy giờ bạn ăn sáng?',[Z('吃','chī'),Z('号','hào'),Z('半','bàn'),Z('课','kè')],['吃','早饭']],
+ ['我晚上十一点 ＿＿。','Wǒ wǎnshang shíyī diǎn ___.','Tôi đi ngủ lúc 11 giờ tối.',[Z('睡觉','shuìjiào'),Z('早饭','zǎofàn'),Z('生日','shēngrì'),Z('星期','xīngqī')],['睡觉']],
+ ['今天 ＿＿ 几？','Jīntiān ___ jǐ?','Hôm nay là thứ mấy?',[Z('星期','xīngqī'),Z('生日','shēngrì'),Z('点','diǎn'),Z('月','yuè')],['星期','几']],
+ ['我六点半起床、＿＿。','Wǒ liù diǎn bàn qǐchuáng, ___.','Tôi dậy lúc 6 giờ rưỡi, rồi tắm.',[Z('洗澡','xǐzǎo'),Z('生日','shēngrì'),Z('星期','xīngqī'),Z('上午','shàngwǔ')],['洗澡','起床']],
+ ['下午我 ＿＿ 课。','Xiàwǔ wǒ ___ kè.','Buổi chiều tôi không có tiết học.',[Z('没有','méiyǒu'),Z('几','jǐ'),Z('点','diǎn'),Z('号','hào')],['没有','下午']],
+ ['我 ＿＿ 四点下课。','Wǒ ___ sì diǎn xiàkè.','Tôi tan học lúc 4 giờ chiều.',[Z('下午','xiàwǔ'),Z('生日','shēngrì'),Z('早饭','zǎofàn'),Z('时候','shíhou')],['下午','下课']],
+ ['＿＿ 七点二十。','___ qī diǎn èrshí.','Bây giờ là 7 giờ 20.',[Z('现在','xiànzài'),Z('生日','shēngrì'),Z('星期','xīngqī'),Z('早饭','zǎofàn')],['现在']],
+['现在 ＿＿ 点？','Xiànzài ___ diǎn?','Bây giờ là mấy giờ?',[Z('几','jǐ'),Z('半','bàn'),Z('刻','kè'),Z('有','yǒu')],['几','现在']],
+ ['现在七点一 ＿＿。','Xiànzài qī diǎn yí ___.','Bây giờ là 7 giờ 15.',[Z('刻','kè'),Z('半','bàn'),Z('号','hào'),Z('月','yuè')],['刻','现在']],
+ ['我七点 ＿＿ 吃早饭。','Wǒ qī diǎn ___ chī zǎofàn.','Tôi ăn sáng lúc 7 giờ rưỡi.',[Z('半','bàn'),Z('刻','kè'),Z('几','jǐ'),Z('号','hào')],['半','早饭']],
+ ['明天星期 ＿＿？','Míngtiān xīngqī ___?','Ngày mai là thứ mấy?',[Z('几','jǐ'),Z('点','diǎn'),Z('月','yuè'),Z('半','bàn')],['几','星期']],
+ ['你的 ＿＿ 是几月几号？','Nǐ de ___ shì jǐ yuè jǐ hào?','Sinh nhật của bạn là ngày mấy tháng mấy?',[Z('生日','shēngrì'),Z('早饭','zǎofàn'),Z('上午','shàngwǔ'),Z('星期','xīngqī')],['生日','月']],
+ ['你几点 ＿＿？','Nǐ jǐ diǎn ___?','Mấy giờ bạn thức dậy?',[Z('起床','qǐchuáng'),Z('生日','shēngrì'),Z('星期','xīngqī'),Z('现在','xiànzài')],['起床']],
+ ['今天你 ＿＿ 课吗？','Jīntiān nǐ ___ kè ma?','Hôm nay bạn có tiết học không?',[Z('有','yǒu'),Z('几','jǐ'),Z('半','bàn'),Z('点','diǎn')],['有','课']],
+ ['你什么 ＿＿ 吃早饭？','Nǐ shénme ___ chī zǎofàn?','Khi nào bạn ăn sáng?',[Z('时候','shíhou'),Z('生日','shēngrì'),Z('上课','shàngkè'),Z('月','yuè')],['时候','早饭']],
+ ['张老师的生日是十二月三 ＿＿。','Zhāng lǎoshī de shēngrì shì shí\'èr yuè sān ___.','Sinh nhật cô giáo Trương là ngày 3 tháng 12.',[Z('号','hào'),Z('点','diǎn'),Z('刻','kè'),Z('半','bàn')],['号','生日']],
+ ['我 ＿＿ 点上课。','Wǒ ___ diǎn shàngkè.','Tôi vào học (lên lớp) lúc 8 giờ.',[Z('八','bā'),Z('月','yuè'),Z('号','hào'),Z('刻','kè')],['上课']],
+ ['上午我有课，下午 ＿＿ 有课。','Shàngwǔ wǒ yǒu kè, xiàwǔ ___ yǒu kè.','Buổi sáng tôi có tiết, buổi chiều cũng có tiết.',[Z('也','yě'),Z('几','jǐ'),Z('点','diǎn'),Z('号','hào')],['也','上午','下午']]];
+const EQ=[
+ ['你几点睡觉？','Nǐ jǐ diǎn shuìjiào?','Mấy giờ bạn đi ngủ?',[Z('我十点半睡觉。','Wǒ shí diǎn bàn shuìjiào.'),Z('我七点吃早饭。','Wǒ qī diǎn chī zǎofàn.'),Z('明天星期一。','Míngtiān xīngqīyī.'),Z('我没有课。','Wǒ méiyǒu kè.')],['睡觉']],
+ ['今天星期几？','Jīntiān xīngqī jǐ?','Hôm nay là thứ mấy?',[Z('今天星期二。','Jīntiān xīngqī\'èr.'),Z('现在两点。','Xiànzài liǎng diǎn.'),Z('我有课。','Wǒ yǒu kè.'),Z('十月一号。','Shí yuè yī hào.')],['星期','几']],
+ ['你几点洗澡？','Nǐ jǐ diǎn xǐzǎo?','Mấy giờ bạn tắm?',[Z('我晚上八点洗澡。','Wǒ wǎnshang bā diǎn xǐzǎo.'),Z('今天星期五。','Jīntiān xīngqīwǔ.'),Z('是我的生日。','Shì wǒ de shēngrì.'),Z('我们没有课。','Wǒmen méiyǒu kè.')],['洗澡']],
+ ['下午你有课吗？','Xiàwǔ nǐ yǒu kè ma?','Buổi chiều bạn có tiết học không?',[Z('没有，下午没有课。','Méiyǒu, xiàwǔ méiyǒu kè.'),Z('现在四点。','Xiànzài sì diǎn.'),Z('星期天。','Xīngqītiān.'),Z('我七点起床。','Wǒ qī diǎn qǐchuáng.')],['下午','有']],
+ ['几点下课？','Jǐ diǎn xiàkè?','Mấy giờ tan học?',[Z('十一点半下课。','Shíyī diǎn bàn xiàkè.'),Z('十二月三号。','Shí\'èr yuè sān hào.'),Z('星期四。','Xīngqīsì.'),Z('我吃早饭。','Wǒ chī zǎofàn.')],['下课']],
+['现在几点？','Xiànzài jǐ diǎn?','Bây giờ là mấy giờ?',[Z('现在七点一刻。','Xiànzài qī diǎn yí kè.'),Z('我有课。','Wǒ yǒu kè.'),Z('明天星期三。','Míngtiān xīngqīsān.'),Z('十二月三号。','Shí\'èr yuè sān hào.')],['现在','几']],
+ ['你几点起床？','Nǐ jǐ diǎn qǐchuáng?','Mấy giờ bạn thức dậy?',[Z('我六点半起床。','Wǒ liù diǎn bàn qǐchuáng.'),Z('今天星期一。','Jīntiān xīngqīyī.'),Z('我没有课。','Wǒ méiyǒu kè.'),Z('是我的生日。','Shì wǒ de shēngrì.')],['起床']],
+ ['明天星期几？','Míngtiān xīngqī jǐ?','Ngày mai là thứ mấy?',[Z('明天星期五。','Míngtiān xīngqīwǔ.'),Z('现在八点。','Xiànzài bā diǎn.'),Z('我七点吃早饭。','Wǒ qī diǎn chī zǎofàn.'),Z('有课。','Yǒu kè.')],['星期','几']],
+ ['你的生日是几月几号？','Nǐ de shēngrì shì jǐ yuè jǐ hào?','Sinh nhật của bạn là ngày mấy tháng mấy?',[Z('五月八号。','Wǔ yuè bā hào.'),Z('我八点上课。','Wǒ bā diǎn shàngkè.'),Z('现在三点半。','Xiànzài sān diǎn bàn.'),Z('今天没有课。','Jīntiān méiyǒu kè.')],['生日','月']],
+ ['今天你有课吗？','Jīntiān nǐ yǒu kè ma?','Hôm nay bạn có tiết học không?',[Z('有，上午有课。','Yǒu, shàngwǔ yǒu kè.'),Z('现在九点。','Xiànzài jiǔ diǎn.'),Z('明天星期二。','Míngtiān xīngqī\'èr.'),Z('我七点起床。','Wǒ qī diǎn qǐchuáng.')],['有','课']],
+ ['你什么时候吃早饭？','Nǐ shénme shíhou chī zǎofàn?','Khi nào bạn ăn sáng?',[Z('我七点半吃早饭。','Wǒ qī diǎn bàn chī zǎofàn.'),Z('一月一号。','Yī yuè yī hào.'),Z('今天星期四。','Jīntiān xīngqīsì.'),Z('没有课。','Méiyǒu kè.')],['时候','早饭']],
+ ['几点上课？','Jǐ diǎn shàngkè?','Mấy giờ vào học (lên lớp)?',[Z('八点上课。','Bā diǎn shàngkè.'),Z('十二月三号。','Shí\'èr yuè sān hào.'),Z('明天星期六。','Míngtiān xīngqīliù.'),Z('我们没有生日。','Wǒmen méiyǒu shēngrì.')],['上课']],
+ ['张老师的生日是几月几号？','Zhāng lǎoshī de shēngrì shì jǐ yuè jǐ hào?','Sinh nhật cô giáo Trương là ngày mấy tháng mấy?',[Z('十二月三号。','Shí\'èr yuè sān hào.'),Z('三点十二。','Sān diǎn shí\'èr.'),Z('星期三。','Xīngqīsān.'),Z('十二点三刻。','Shí\'èr diǎn sān kè.')],['生日','号']]];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pack=(o,c)=>{const s=shuf(o);return {o:s,a:s.indexOf(c)}};
+let recent=[];try{recent=JSON.parse(localStorage.getItem('qszdg_recent')||'[]')}catch(e){}
+const fresh=l=>{const a=shuf(l);return a.filter(x=>!recent.includes(x.id)).concat(a.filter(x=>recent.includes(x.id)))};
+
+/* generated questions: time, weekday, date */
+const U=['','一','二','三','四','五','六','七','八','九'],UP=['','yī','èr','sān','sì','wǔ','liù','qī','bā','jiǔ'];
+const R=n=>Math.floor(Math.random()*n);
+function num(n){if(n<10)return [U[n],UP[n]];const t=Math.floor(n/10),u=n%10;const zh=(t>1?U[t]:'')+'十'+U[u];let py=(t>1?UP[t]:'')+'shí';const up=UP[u];py+=up?(/^[aeoāáǎàēéěèōóǒò]/.test(up)?"'":'')+up:'';return [zh,py]}
+function hour(h){return h===2?['两','liǎng']:num(h)}
+function tstr(h,m){const [hz,hp]=hour(h);let z=hz+'点',p=hp+' diǎn';
+  if(m===15){z+='一刻';p+=' yí kè'}else if(m===30){z+='半';p+=' bàn'}else if(m===45){z+='三刻';p+=' sān kè'}
+  else if(m>0&&m<10){z+='零'+U[m]+'分';p+=' líng '+UP[m]+' fēn'}else if(m){const [mz,mp]=num(m);z+=mz;p+=' '+mp}return [z,p]}
+const cap=x=>x[0].toUpperCase()+x.slice(1);
+const hm=(h,m)=>h+':'+String(m).padStart(2,'0');
+const WD=['一','二','三','四','五','六','天'],WP=['yī',"'èr",'sān','sì','wǔ','liù','tiān'],WV=['thứ Hai','thứ Ba','thứ Tư','thứ Năm','thứ Sáu','thứ Bảy','Chủ nhật'];
+const DIFF=['', '', ''];
+function gTimeFill(kind,h){const [hz,hp]=hour(h);
+  if(kind==='t15')return [`现在${hz}点一 ＿＿。`,`Xiànzài ${hp} diǎn yí ___.`,`Bây giờ là ${hm(h,15)}.`,[Z('刻','kè'),Z('半','bàn'),Z('分','fēn'),Z('号','hào')],['刻']];
+  if(kind==='t30')return [`现在${hz}点 ＿＿。`,`Xiànzài ${hp} diǎn ___.`,`Bây giờ là ${h} giờ rưỡi.`,[Z('半','bàn'),Z('刻','kè'),Z('分','fēn'),Z('号','hào')],['半']];
+  if(kind==='t45')return [`现在${hz}点三 ＿＿。`,`Xiànzài ${hp} diǎn sān ___.`,`Bây giờ là ${hm(h,45)}.`,[Z('刻','kè'),Z('半','bàn'),Z('分','fēn'),Z('号','hào')],['刻']];
+  const m=1+R(9);return [`现在${hz}点零${U[m]} ＿＿。`,`Xiànzài ${hp} diǎn líng ${UP[m]} ___.`,`Bây giờ là ${hm(h,m)}.`,[Z('分','fēn'),Z('刻','kè'),Z('半','bàn'),Z('号','hào')],['分']]}
+function gWeekFill(d){const os=[d,...shuf([0,1,2,3,4,5,6].filter(x=>x!==d)).slice(0,3)].map(x=>Z(WD[x],WP[x].replace("'","")));
+  return ['今天星期 ＿＿。','Jīntiān xīngqī ___.',`Hôm nay là ${WV[d]}.`,os,['星期']]}
+function gMonthFill(M,D){const [dz,dp]=num(D),[mz,mp]=num(M);const pool=shuf([...Array(12)].map((_,i)=>i+1).filter(x=>x!==M)).slice(0,3);
+  return [`＿＿ 月${dz}号。`,`___ yuè ${dp} hào.`,`Ngày ${D} tháng ${M}.`,[Z(mz,mp),...pool.map(x=>Z(...num(x)))],['月','号']]}
+function gTimeAns(h,m){const c=tstr(h,m);const alts=new Map();const add=(a,b)=>{const t=tstr(a,b);if(t[0]!==c[0])alts.set(t[0],t)};
+  add(h%12+1,m);add(h,m===15?45:m===45?15:m===30?0:30);add(h===1?3:h-1,m);add(h,m===0?30:0);
+  const ds=[...alts.values()].slice(0,3).map(t=>Z('现在'+t[0]+'。','Xiànzài '+t[1]+'.'));
+  return ['现在几点？','Xiànzài jǐ diǎn?',`Bây giờ là mấy giờ? ⏰ ${hm(h,m)}`,[Z('现在'+c[0]+'。','Xiànzài '+c[1]+'.'),...ds],['现在','几']]}
+function gWeekAns(d){const n=d+1;const W=x=>Z('明天星期'+WD[x]+'。','Míngtiān xīngqī'+WP[x]+'.');
+  return ['明天星期几？','Míngtiān xīngqī jǐ?',`Ngày mai là thứ mấy? (Hôm nay là ${WV[d]})`,[W(n),Z('今天星期'+WD[d]+'。','Jīntiān xīngqī'+WP[d]+'.'),W((n+1)%7),W((d+6)%7)],['星期','几']]}
+function gBirthAns(M,D){const [mz,mp]=num(M),[dz,dp]=num(D),M2=M%12+1,[m2z,m2p]=num(M2);
+  return ['你的生日是几月几号？','Nǐ de shēngrì shì jǐ yuè jǐ hào?',`Sinh nhật là ngày mấy tháng mấy? 🎂 ${D}/${M}`,
+   [Z(`我的生日是${mz}月${dz}号。`,`Wǒ de shēngrì shì ${mp} yuè ${dp} hào.`),Z(`我的生日是${m2z}月${dz}号。`,`Wǒ de shēngrì shì ${m2p} yuè ${dp} hào.`),
+    Z(`我的生日是${mz}点${dz}分。`,`Wǒ de shēngrì shì ${mp} diǎn ${dp} fēn.`),Z(`我的生日是星期${WD[M%7]}。`,`Wǒ de shēngrì shì xīngqī${WP[M%7]}.`)],['生日','月']]}
+const two=(n,lo=0)=>{const a=lo+R(n);let b=lo+R(n);while(b===a)b=lo+R(n);return [a,b]};
+const GEN_D={t15:()=>{const [a,b]=two(12,1);return [gTimeFill('t15',a),gTimeFill('t15',b)]},t30:()=>{const [a,b]=two(12,1);return [gTimeFill('t30',a),gTimeFill('t30',b)]},
+  t45:()=>{const [a,b]=two(12,1);return [gTimeFill('t45',a),gTimeFill('t45',b)]},t0x:()=>{const [a,b]=two(12,1);return [gTimeFill('t0x',a),gTimeFill('t0x',b)]},
+  week:()=>{const [a,b]=two(7);return [gWeekFill(a),gWeekFill(b)]},month:()=>{const [a,b]=two(12,1);return [gMonthFill(a,1+R(28)),gMonthFill(b,1+R(28))]}};
+const GEN_E={time:()=>{const [a,b]=two(12,1);const mm=[0,15,30,45,5,20,40][R(7)];return [gTimeAns(a,mm),gTimeAns(b,mm)]},
+  week:()=>{const [a,b]=two(6);return [gWeekAns(a),gWeekAns(b)]},birth:()=>{const [a,b]=two(12,1);return [gBirthAns(a,13+R(16)),gBirthAns(b,13+R(16))]}};
+function buildQS(){for(let t=0;t<80;t++){const r=tryQS(t<79);if(r)return r}return tryQS(false)}
+function tryQS(strict){
+  const used=new Set(),hit=k=>k.some(x=>used.has(x)),take=k=>k.forEach(x=>used.add(x));let ok=true;
+  const cls=v=>v[0].length>1?2:1;
+  const vocab=fresh(VOC.map(v=>({id:'V'+v[0],v}))).map(x=>x.v);
+  const pairV=()=>{const c=Math.random()<.45?1:2;const p=vocab.filter(v=>cls(v)===c&&!used.has(v[0])).slice(0,2);if(p.length<2){ok=false;return vocab.filter(v=>!used.has(v[0])).slice(0,2)}return p};
+  const A=pairV();A.forEach(v=>used.add(v[0]));const B=pairV();B.forEach(v=>used.add(v[0]));
+  const tg=[...A,...B],vis=tg.map(v=>v[2]),zhs=tg.map(v=>v[0]);
+  const mkA=v=>{const c=V(v[2]);const pool=shuf(VOC.filter(x=>!vis.includes(x[2])&&cls(x)===cls(v)).map(x=>x[2]).concat(VI_X)).slice(0,3).map(V);return {id:'V'+v[0],zh:v[0],py:v[1],vi:'nghĩa là gì?',...pack([c,...pool],c)}};
+  const mkB=v=>{const c=Z(v[0],v[1]);const pool=shuf(VOC.filter(x=>!zhs.includes(x[0])&&cls(x)===cls(v)).map(x=>Z(x[0],x[1])).concat(cls(v)===2?ZH_X.map(x=>Z(x[0],x[1])):[])).slice(0,3);
+    return {id:'V'+v[0],vi:`“${v[2][0].toUpperCase()+v[2].slice(1)}” tiếng Trung là gì?`,...pack([c,...pool],c)}};
+  const mk=(q,id,vi)=>({id,vi,zh:q[0],py:q[1],m:q[2],...pack(q[3],q[3][0])});
+  const simD=(a,b)=>a[3][0].zh.length===b[3][0].zh.length&&Math.abs(a[0].length-b[0].length)<=3;
+  const simE=(a,b)=>Math.abs(a[0].length-b[0].length)<=3&&Math.abs(a[3][0].zh.length-b[3][0].zh.length)<=3;
+  const pairS=(list,key,sim)=>{const L=fresh(list.map((q,i)=>({id:key+i,q})));for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const x=L[i],y=L[j];
+      if(hit(x.q[4])||hit(y.q[4])||x.q[4].some(k=>y.q[4].includes(k))||!sim(x.q,y.q))continue;take(x.q[4]);take(y.q[4]);return [x,y]}return null};
+  const pairG=(G,key)=>{for(const k of shuf(Object.keys(G))){const pr=G[k]();if(hit(pr[0][4]))continue;take(pr[0][4]);return pr.map((q,i)=>({id:key+'g'+k+i,q}))}return null};
+  const VD='Điền từ thích hợp vào chỗ trống',VE='Chọn câu trả lời phù hợp';
+  let E=Math.random()<.5?pairG(GEN_E,'E'):pairS(EQ,'E',simE);if(!E)E=pairS(EQ,'E',simE)||pairG(GEN_E,'E');
+  let D1=pairS(DQ,'D',simD);let D2=Math.random()<.5?pairG(GEN_D,'D'):pairS(DQ,'D',simD);if(!D2)D2=pairG(GEN_D,'D');
+  if(!E||!D1||!D2)return null;
+  if(strict&&!ok)return null;
+  const qs=[mkA(A[0]),mkA(A[1]),mkB(B[0]),mkB(B[1]),mk(D1[0].q,D1[0].id,VD),mk(D1[1].q,D1[1].id,VD),mk(D2[0].q,D2[0].id,VD),mk(D2[1].q,D2[1].id,VD),mk(E[0].q,E[0].id,VE),mk(E[1].q,E[1].id,VE)];
+  recent=qs.map(q=>q.id);try{localStorage.setItem('qszdg_recent',JSON.stringify(recent))}catch(e){}
+  return qs;
+}
+/* ---------- game ---------- */
+const TEAM={a:{zh:'今天队',py:'Jīntiān duì',vi:'Đội Hôm nay',c:'var(--ad)'},b:{zh:'明天队',py:'Míngtiān duì',vi:'Đội Ngày mai',c:'var(--bd)'}};
+let S,last=0,muted=false,ac,lastHalf=-1;
+function reset(){
+  S={qs:buildQS(),i:0,running:false,answered:false,paused:false,t:{a:0,b:0},p:{a:0,b:0}};
+  for(const k of ['a','b']){$('cake'+k).innerHTML=cakeSVG(PAL[k])}
+  $('prog').innerHTML=S.qs.map((_,j)=>`<i id="g${j}">♥</i>`).join('');
+  render();
+}
+const team=()=>S.i%2?'b':'a',step=()=>Math.floor(S.i/2);
+const fmt=s=>{const m=Math.floor(s/60),x=s-m*60;return String(m).padStart(2,'0')+':'+x.toFixed(1).padStart(4,'0')};
+function clocks(){for(const k of ['a','b']){$('c'+k).textContent=fmt(S.t[k]+S.p[k]);$('p'+k).textContent=S.p[k]?`Cộng thêm: +${S.p[k]} giây`:'';$('c'+k).classList.toggle('run',S.running&&!S.paused&&team()===k)}}
+function fitEl(el){el.style.fontSize='';el.style.whiteSpace='nowrap';const p=el.parentElement,cs=getComputedStyle(p);
+  const avail=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-4;const rg=document.createRange();const over=()=>{rg.selectNodeContents(el);return rg.getBoundingClientRect().width/((window.__s)||1)>avail};
+  const base=parseFloat(getComputedStyle(el).fontSize);let z=base;
+  while(over()&&z>base*.74){z-=2;el.style.fontSize=z+'px'}
+  if(over()){el.style.fontSize=Math.round(base*.8)+'px';el.style.whiteSpace='normal'}}
+function fitAll(){document.querySelectorAll('#ask .zh,#ask .py,#ask .mean,.opt .zh,.opt .py,.opt .vi').forEach(fitEl);}
+addEventListener('resize',()=>setTimeout(fitAll,50));
+try{document.fonts&&document.fonts.ready.then(fitAll)}catch(e){}
+function render(){
+  const k=team(),q=S.qs[S.i],st=STEPS[step()];
+  $('ta').classList.toggle('on',k==='a');$('tb').classList.toggle('on',k==='b');
+  const tn=$('turn');tn.className='turn '+k;tn.innerHTML=`Lượt: <span class="zh">${TEAM[k].zh}</span> ${TEAM[k].py}`;
+  S.qs.forEach((_,j)=>$('g'+j).className=(j<S.i?(j%2?'b':'a'):'')+(j===S.i?' now':''));
+  $('qbox').classList.toggle('b',k==='b');$('qn').textContent=S.i+1;
+  const vi=q.vi?`<div class="vi">${q.vi}</div>`:'',after=q.vi&&q.vi.startsWith('nghĩa');
+  $('ask').innerHTML=(after?'':vi)+(q.zh?`<span class="zh${q.zh.length>13?' xl':q.zh.length>9?' l':''}">${q.zh}</span>`:'')+(q.py?`<span class="py">${q.py}</span>`:'')+(q.m?`<span class="mean">“${q.m}”</span>`:'')+(after?vi:'');
+  $('opts').innerHTML=q.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="k">${j+1}</span>${o.zh?`<span class="zh${o.zh.length>5?' l':''}">${o.zh}</span><span class="py">${o.py}</span>`:`<span class="vi">${o.vi}</span>`}</button>`).join('');
+  $('next').hidden=true;$('pause').hidden=false;$('pause').textContent='⏸ Tạm dừng';$('qbox').classList.remove('paused');clocks();fitAll();requestAnimationFrame(fitAll);setTimeout(fitAll,250);
+}
+function ready(){
+  const k=team(),st=STEPS[step()];
+  $('rq').textContent=S.i+1;
+  $('rteam').innerHTML=`<svg viewBox="0 0 100 100">${MASC[k]}</svg><span>Lượt của <span class="zh" style="color:${TEAM[k].c}">${TEAM[k].zh}</span> <span class="py">${TEAM[k].py}</span></span>`;
+  $('goq').className='go '+k;$('ready').hidden=false;
+}
+function snd(f,d,type='triangle',v=.15,t=0){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d+.02)}catch(e){}}
+const SFX={good:()=>{snd(880,.2);snd(1320,.2,'triangle',.15,.09);snd(1760,.3,'triangle',.15,.18)},bad:()=>{snd(200,.3,'sawtooth',.14);snd(140,.35,'sawtooth',.14,.13)},
+  tap:()=>snd(700,.1),tick:h=>snd(h?1500:1100,.05,'square',.07),beat:()=>{snd(70,.16,'sine',.35);snd(60,.16,'sine',.3,.16)},
+  plop:()=>{snd(300,.12,'sine',.25);snd(520,.15,'sine',.2,.08)},
+  bday:()=>{const C=262,N={G:392,A:440,B:494,c:523,d:587,e:659,f:698,g:784};const m=[['G',.75],['G',.25],['A',1],['G',1],['c',1],['B',2],['G',.75],['G',.25],['A',1],['G',1],['d',1],['c',2],
+    ['G',.75],['G',.25],['g',1],['e',1],['c',1],['B',1],['A',2],['f',.75],['f',.25],['e',1],['c',1],['d',1],['c',2]];let t=0;for(const [n,d] of m){snd(N[n],d*.38,'triangle',.16,t);t+=d*.4}}};
+function tick(now){
+  if(S.running&&!S.paused){const k=team();S.t[k]+=(now-last)/1000;clocks();const el=S.t[k]-S.t0,h=Math.floor(el*2);
+    if(h!==lastHalf){lastHalf=h;if(el>=15){SFX.tick(h%2);if(h%2===0)SFX.beat()}else if(h%2===0)SFX.tick(Math.floor(el)%2)}}
+  last=now;requestAnimationFrame(tick);
+}
+function answer(btn){
+  if(!S.running||S.answered||S.paused||btn.classList.contains('bad'))return;
+  const k=team(),j=+btn.dataset.j;
+  if(j===S.qs[S.i].a){
+    S.answered=true;S.running=false;clocks();btn.classList.add('good');SFX.good();$('pause').hidden=true;
+    const L=$('cake'+k).querySelector(`.L[data-l="${step()}"]`);setTimeout(()=>{L.classList.add('show');SFX.plop()},350);
+    setTimeout(()=>{$('next').hidden=false;$('next').textContent=S.i===9?'Xem kết quả 🎂':'Câu tiếp ▶'},1000);
+  }else{
+    btn.classList.add('bad');SFX.bad();S.p[k]+=5;clocks();
+    const r=$('c'+k).getBoundingClientRect(),f=document.createElement('div');f.className='floater';f.textContent='+5 giây';
+    f.style.left=(r.left+r.width/2-60)+'px';f.style.top=(r.top-10)+'px';document.body.append(f);setTimeout(()=>f.remove(),1200);
+  }
+}
+function finish(){
+  const tot=k=>S.t[k]+S.p[k],ta=tot('a'),tb=tot('b'),tie=Math.abs(ta-tb)<.05,w=ta<tb?'a':'b';
+  $('cakes').innerHTML=['a','b'].map(k=>{const win=tie||k===w;return `<div class="ec ${k}${win?' win':''}"><div class="badge">${win?'🏆 <span class="zh">巧手冠军</span> qiǎoshǒu guànjūn · Thợ bánh khéo tay nhất':'👏 <span class="zh">很棒！</span> hěn bàng! · Rất tuyệt!'}</div>
+    <div class="mini">${cakeSVG(PAL[k]).replaceAll('class="L"','class="L show"')}</div>
+    <div class="nm"><span class="zh">${TEAM[k].zh}</span> <span class="py">${TEAM[k].py}</span> · ${TEAM[k].vi}</div><div class="t">${fmt(tot(k))}</div><small>Trả lời: ${fmt(S.t[k])} · Cộng thêm: +${S.p[k]} giây</small></div>`}).join('');
+  $('end').hidden=false;SFX.bday();confetti();
+}
+function confetti(){for(let j=0;j<110;j++){const d=document.createElement('i');d.className='cf'+(j%4===0?' h':'');if(j%4===0){d.textContent=['💖','🌸','⭐','🍓'][j%16/4|0];}d.style.left=Math.random()*1600+'px';d.style.background=COLS[j%6];
+  d.style.animationDuration=(2.2+Math.random()*2.6)+'s';d.style.animationDelay=Math.random()+'s';stage.append(d);setTimeout(()=>d.remove(),6000)}}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(b)});
+$('begin').onclick=()=>{$('start').hidden=true;SFX.tap();ready()};
+$('goq').onclick=()=>{$('ready').hidden=true;fitAll();S.running=true;S.paused=false;S.t0=S.t[team()];lastHalf=-1;last=performance.now();SFX.tap()};
+$('next').onclick=()=>{SFX.tap();if(S.i===9)return finish();S.i++;S.answered=false;render();ready()};
+$('again').onclick=()=>{$('end').hidden=true;reset();ready()};
+$('pause').onclick=()=>{if(!S.running)return;S.paused=!S.paused;$('pause').textContent=S.paused?'▶ Tiếp tục':'⏸ Tạm dừng';$('qbox').classList.toggle('paused',S.paused);clocks()};
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇 Đã tắt':'🔊 Âm thanh'};
+$('full').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+document.addEventListener('keydown',e=>{
+  if(!$('ready').hidden&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('goq').click();return}
+  if(/^[1-4]$/.test(e.key)){const b=document.querySelector(`.opt[data-j="${+e.key-1}"]`);if(b)answer(b)}
+  if(e.key==='Enter'&&!$('next').hidden){e.preventDefault();$('next').click()}
+});
+reset();requestAnimationFrame(t=>{last=t;tick(t)});
+}
+</script>
+</body>
+</html>
