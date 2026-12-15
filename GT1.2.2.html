@@ -40,6 +40,13 @@ button:focus-visible{outline:4px solid #FFC93C;outline-offset:3px}
 .tag .ico{font-size:28px}
 </style>
 <div class="spr"></div>
+<svg class="doodles" viewBox="0 0 1600 900" aria-hidden="true">
+<defs><filter id="wob0"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+<g id="cup"><path d="M-22 0 L-16 34 H16 L22 0Z" fill="#fff" stroke="#4A2E2A" stroke-width="3" stroke-linejoin="round"/><path d="M-10 4 L-8 30 M0 4 V30 M10 4 L8 30" stroke="#4A2E2A" stroke-width="2"/><path d="M-24 2 C-30 -16 -12 -26 0 -24 C14 -30 30 -14 24 2 Z" fill="#F6BFCB" stroke="#4A2E2A" stroke-width="3"/><circle cx="2" cy="-30" r="7" fill="#E8657B" stroke="#4A2E2A" stroke-width="2.5"/><path d="M2 -37 Q6 -46 12 -46" fill="none" stroke="#4A2E2A" stroke-width="2.5"/></g>
+<g id="sb"><path d="M2 -9 C14 -11 17 3 2 17 C-12 3 -9 -11 2 -9Z" fill="#E8657B"/><path d="M0 -12 C12 -14 16 0 0 16 C-16 0 -12 -14 0 -12Z" fill="none" stroke="#4A2E2A" stroke-width="2.6"/><path d="M-9 -12 L0 -6 L9 -12 L4 -18 L0 -13 L-4 -18Z" fill="#A8D57A" stroke="#4A2E2A" stroke-width="2.2"/></g></defs>
+<g filter="url(#wob0)" opacity=".9"><use href="#cup" x="440" y="70"/><use href="#cup" x="1160" y="80"/><use href="#sb" x="395" y="118"/><use href="#sb" x="1205" y="125"/>
+<path d="M30 880 q20 -12 40 0 t40 0 t40 0" fill="none" stroke="#E8879B" stroke-width="3" stroke-linecap="round"/><path d="M1460 880 q20 -12 40 0 t40 0 t40 0" fill="none" stroke="#6FA3C8" stroke-width="3" stroke-linecap="round"/></g></svg>
+
 <svg class="hearts" id="hearts" viewBox="0 0 1600 46" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div class="ribbon"><svg viewBox="0 0 760 112" aria-hidden="true">
   <path d="M0 30 L60 30 L40 62 L60 94 L0 94 Z" fill="#F7A6C0"/><path d="M760 30 L700 30 L720 62 L700 94 L760 94 Z" fill="#F7A6C0"/>
@@ -117,6 +124,7 @@ button:focus-visible{outline:4px solid #FFC93C;outline-offset:3px}
 .ask .vi{font-weight:900;font-size:32px;color:var(--soft)}
 .ask .zh{font-size:46px;line-height:1.12;white-space:nowrap;max-width:100%}
 .ask .py{font-size:54px;line-height:1.1;white-space:nowrap;max-width:100%}
+.ask .clk{font-size:44px;font-weight:900;color:#C25A72;background:#FFF3D6;border:3px solid #4A2E2A;border-radius:18px;padding:0 18px;margin-top:4px}
 .ask .mean{max-width:100%;font-size:40px;font-weight:900;color:#2E9E6B;white-space:nowrap}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1}
 .opt{border:4px solid transparent;border-radius:28px;padding:10px 18px 8px 22px;text-align:left;position:relative;display:flex;flex-direction:column;justify-content:center;color:var(--ink);transition:transform .15s;box-shadow:0 5px 0 rgba(0,0,0,.08)}
@@ -195,8 +203,8 @@ button:focus-visible{outline:4px solid #FFC93C;outline-offset:3px}
   <div class="sp-cards">
     <div class="sc c1"><div class="ic"><svg viewBox="0 0 200 100" id="spT"></svg></div><b>2 đội thi tài</b><span><span class="zh">今天队</span> <span class="py">Jīntiān duì</span><br>🆚<br><span class="zh">明天队</span> <span class="py">Míngtiān duì</span></span><small>Thay phiên, mỗi đội 5 câu</small></div>
     <div class="sc c2"><div class="ic"><svg viewBox="0 0 320 340" id="spC"></svg></div><b>Đúng là có bánh</b><span>3 tầng bánh<br>→ dâu tây 🍓<br>→ nến 🕯️</span><small>Mỗi câu đúng thêm 1 bước</small></div>
-    <div class="sc c3"><div class="ic big">⏱️</div><b>Nhanh tay lên!</b><span>Đồng hồ chỉ chạy<br>trong lượt của đội</span><small>Sai: cộng thêm 5 giây</small></div>
-    <div class="sc c4"><div class="ic big">🏆</div><b>Thợ bánh khéo tay</b><span>Tổng thời gian<br>ít nhất thì thắng!</span><small><span class="zh">巧手冠军</span> qiǎoshǒu guànjūn</small></div>
+    <div class="sc c3"><div class="ic"><svg viewBox="0 0 120 120"><g filter="url(#wob0)"><circle cx="64" cy="68" r="40" fill="#CDE8C6"/><circle cx="60" cy="64" r="40" fill="#fff" stroke="#4A2E2A" stroke-width="4"/><rect x="50" y="12" width="20" height="10" rx="3" fill="#F6BFCB" stroke="#4A2E2A" stroke-width="3.5"/><path d="M60 22 V26 M60 64 L60 38 M60 64 L78 74" stroke="#4A2E2A" stroke-width="4.5" stroke-linecap="round"/><circle cx="60" cy="64" r="4" fill="#4A2E2A"/><path d="M30 50 Q34 40 42 36" stroke="#CDE8C6" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg></div><b>Nhanh tay lên!</b><span>Đồng hồ chỉ chạy<br>trong lượt của đội</span><small>Sai: cộng thêm 5 giây</small></div>
+    <div class="sc c4"><div class="ic"><svg viewBox="0 0 120 120"><g filter="url(#wob0)"><path d="M38 18 H86 V48 C86 66 74 74 62 74 C50 74 38 66 38 48 Z" fill="#FFC95A" transform="translate(4 4)"/><path d="M38 18 H86 V48 C86 66 74 74 62 74 C50 74 38 66 38 48 Z" fill="none" stroke="#4A2E2A" stroke-width="4"/><path d="M38 26 Q20 26 24 42 Q28 54 40 54 M86 26 Q104 26 100 42 Q96 54 84 54" fill="none" stroke="#4A2E2A" stroke-width="4"/><path d="M62 74 V88" stroke="#4A2E2A" stroke-width="5"/><rect x="42" y="88" width="40" height="14" rx="3" fill="#F6BFCB" stroke="#4A2E2A" stroke-width="4"/><path d="M50 28 Q48 44 56 56" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M62 34 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="#fff" stroke="#4A2E2A" stroke-width="2.5" stroke-linejoin="round"/></g></svg></div><b>Thợ bánh khéo tay</b><span>Tổng thời gian<br>ít nhất thì thắng!</span><small><span class="zh">巧手冠军</span> qiǎoshǒu guànjūn</small></div>
   </div>
   <button class="go" id="begin">🧁 Bắt đầu làm bánh ▶</button>
 </div></div>
@@ -231,7 +239,7 @@ button:focus-visible{outline:4px solid #FFC93C;outline-offset:3px}
   <p>Sẵn sàng chưa? Đồng hồ chạy khi bấm nút.</p>
   <button class="go" id="goq">Bắt đầu lượt ▶</button>
 </div></div>
-<div class="ov" id="end" hidden><div class="panel" style="width:1140px">
+<div class="ov" id="end" hidden><div class="panel endp" style="width:1420px;padding:22px 40px">
   <div class="endt"><span class="zh">张老师，生日快乐！</span><br><span class="py">Zhāng lǎoshī, shēngrì kuàilè!</span> · <span class="vi">Chúc mừng sinh nhật cô giáo Trương!</span></div>
   <div class="endw"><span class="zh">祝张老师天天开心，身体健康，工作顺利！</span><br><span class="py">Zhù Zhāng lǎoshī tiāntiān kāixīn, shēntǐ jiànkāng, gōngzuò shùnlì!</span><span class="vi">Chúc cô giáo Trương ngày nào cũng vui vẻ, mạnh khỏe, công việc thuận lợi!</span></div>
   <div class="cakes" id="cakes"></div>
@@ -239,9 +247,91 @@ button:focus-visible{outline:4px solid #FFC93C;outline-offset:3px}
 </div></div>
 
 </div>
+<style>
+/* doodle theme overrides */
+:root{--ink:#4A2E2A;--soft:#8A716A;--a:#E8879B;--ad:#C25A72;--b:#6FA3C8;--bd:#3F739A;--line:#4A2E2A;--green:#5BA86A;--hand:255px 18px 225px 18px/18px 225px 18px 255px;--hand2:18px 225px 18px 255px/255px 18px 225px 18px}
+html,body{background:#E9E1D6!important;color:var(--ink)}
+.py{color:#3F739A}
+.stage{background:#FBF8F2!important}
+.spr{background:radial-gradient(circle,rgba(74,46,42,.07) 1.4px,transparent 2px) 0 0/26px 26px!important;opacity:1!important}
+.hearts{display:none}
+.doodles{position:absolute;inset:0;pointer-events:none}
+.ribbon svg{display:none}
+.ribbon .in{background:#FFE7B0;border:3.5px solid var(--ink);border-radius:var(--hand);padding:4px 26px 6px;display:inline-block;box-shadow:6px 6px 0 #F6BFCB;rotate:-1deg}
+.ribbon .zh{color:var(--ink)!important;text-shadow:none!important;font-size:38px!important}
+.ribbon .py{color:#3F739A!important;font-size:18px!important}
+.ribbon{top:8px!important}
+.ribbon .vi{font-size:18px!important;margin-top:3px!important}
+.ribbon .vi{background:#fff!important;color:var(--ink)!important;border:2.5px solid var(--ink);box-shadow:none!important}
+.tag{background:#fff!important;border:3px solid var(--ink);border-radius:var(--hand2)!important;box-shadow:5px 5px 0 #CDE8C6!important}
+.tag .zh{color:#C25A72!important}
+.team{background:#fff!important;border:3.5px solid var(--ink)!important;border-radius:var(--hand)!important;box-shadow:7px 7px 0 #E9DFD3}
+.team.on{transform:rotate(-.6deg) scale(1.02)}
+#ta.on{box-shadow:9px 9px 0 #F6BFCB!important}
+#tb.on{box-shadow:9px 9px 0 #BFD7EA!important}
+#ta .tname .zh{color:#C25A72!important}#tb .tname .zh{color:#3F739A!important}
+.clock{border:3px solid var(--ink)!important;border-radius:var(--hand2)!important;color:var(--ink)!important;background:#fff!important}
+#ta .clock.run{background:#FDE6EC!important}#tb .clock.run{background:#E4EFF8!important}
+.plus{color:#C25A72!important}
+.turn{background:#fff!important;color:var(--ink)!important;border:3px solid var(--ink);box-shadow:4px 4px 0 #F6BFCB!important;border-radius:var(--hand2)!important}
+.turn.b{box-shadow:4px 4px 0 #BFD7EA!important}
+.prog i{color:#D8CFC4!important}.prog i.a{color:#E8879B!important}.prog i.b{color:#6FA3C8!important}.prog i.now{color:var(--ink)!important}
+.q{background:#fff!important;border:4px solid var(--ink)!important;border-radius:var(--hand)!important;box-shadow:10px 10px 0 #F6BFCB!important}
+.q.b{box-shadow:10px 10px 0 #BFD7EA!important}
+.qno{background:#FFE7B0!important;color:var(--ink)!important;border:3px solid var(--ink);box-shadow:none!important;border-radius:var(--hand2)!important}
+.ask .vi{color:var(--soft)!important}.ask .zh{color:var(--ink)}.ask .mean{color:#4E8A55!important}
+.opt{border:3px solid var(--ink)!important;border-radius:var(--hand2)!important;box-shadow:5px 5px 0 rgba(74,46,42,.15)!important;color:var(--ink)!important}
+.opt:nth-child(1){background:#FDE6EC!important}.opt:nth-child(2){background:#E6F3E2!important}.opt:nth-child(3){background:#FFF3D6!important}.opt:nth-child(4){background:#E6EFF8!important}
+.opt:nth-child(odd){border-radius:var(--hand)!important}
+.opt .k{border:3px solid var(--ink)!important;color:var(--ink)!important;background:#fff!important}
+.opt.good{background:#D9F0D4!important;box-shadow:5px 5px 0 #5BA86A!important}
+.opt.bad{box-shadow:5px 5px 0 #E8657B!important}
+.opt.good::after{border-color:var(--ink)!important;color:#E8657B!important}.opt.bad::after{border-color:var(--ink)!important;color:#C0392B!important}
+.ctl button{background:#CDE8C6!important;color:var(--ink)!important;border:3.5px solid var(--ink)!important;box-shadow:6px 6px 0 var(--ink)!important;border-radius:var(--hand2)!important}
+.ctl button.sec{background:#fff!important}
+.ctl button:active{box-shadow:2px 2px 0 var(--ink)!important;translate:3px 3px}
+.tools button{background:#fff!important;border:3px solid var(--ink)!important;border-radius:var(--hand)!important;color:var(--ink)!important;box-shadow:4px 4px 0 #E9DFD3}
+.ov{background:rgba(251,248,242,.82)!important;backdrop-filter:blur(2px)}
+.sp,.panel{background:#fff!important;background-image:radial-gradient(circle,rgba(74,46,42,.06) 1.4px,transparent 2px)!important;background-size:24px 24px!important;border:4px solid var(--ink)!important;border-radius:var(--hand)!important;box-shadow:12px 12px 0 #F6BFCB!important}
+.sp-title{background:#FFE7B0!important;color:var(--ink)!important;border:3.5px solid var(--ink);box-shadow:7px 7px 0 #F6BFCB!important;border-radius:var(--hand2)!important}
+.sp-title .zh{text-shadow:none!important;color:var(--ink)}.sp-title .py{color:#3F739A!important}
+.sp-title .vi{background:#fff!important;color:var(--ink)!important;border:2.5px solid var(--ink)}
+.sp-story{background:#fff!important;border:3px dashed var(--ink)!important}
+.sp-story .zh{color:#C25A72!important}
+.sc{border:3.5px solid var(--ink);border-radius:var(--hand2)!important;box-shadow:6px 6px 0 rgba(74,46,42,.15)!important}
+.sc:nth-child(even){border-radius:var(--hand)!important}
+.sc.c1{background:#FDE6EC!important}.sc.c2{background:#FFF3D6!important}.sc.c3{background:#E6F3E2!important}.sc.c4{background:#E6EFF8!important}
+.sc small{border:2px solid var(--ink);color:var(--ink)!important}
+.go{background:#CDE8C6!important;color:var(--ink)!important;border:3.5px solid var(--ink)!important;box-shadow:7px 7px 0 var(--ink)!important;border-radius:var(--hand2)!important}
+.go.a{background:#F6BFCB!important}.go.b{background:#BFD7EA!important}
+.go:active{box-shadow:2px 2px 0 var(--ink)!important;translate:4px 4px}
+.panel h2,.endt .zh{color:#C25A72!important}
+.endw{background:#FFF3D6!important;border:3px dashed var(--ink)}
+.endw .zh{color:#C25A72!important}
+.ec{border:3.5px solid var(--ink);border-radius:var(--hand2)!important;color:var(--ink)!important}
+.ec.a{background:#F6BFCB!important}.ec.b{background:#BFD7EA!important}
+.ec .nm .zh{color:var(--ink)!important}.ec .nm .py{color:#3F739A!important}
+.ec.win{box-shadow:9px 9px 0 #FFC95A!important;animation:none!important}
+.ec .badge{background:#FFE7B0!important;color:var(--ink)!important;border:3px solid var(--ink);box-shadow:none!important}
+.ec .mini{border:3px solid var(--ink)}
+.rteam svg,.sp-m,.thead svg,.sc svg{overflow:visible}
+.thead svg circle,.thead svg ellipse,.thead svg rect,.thead svg path,.sp-m circle,.sp-m ellipse,.sp-m rect,.sp-m path,.sc svg circle,.sc svg ellipse,.sc svg rect,.sc svg path,.rteam svg circle,.rteam svg ellipse,.rteam svg rect,.rteam svg path{stroke:#4A2E2A;stroke-width:2.4px}
+svg [fill="#FFB3C9"],svg [fill="#FF9EB1"],svg [fill="#FFC2D4"],svg [fill="#5A3E55"],svg [fill="#fff"][r="1.6"],svg [stroke="#9AA0B0"] path{stroke:none!important}
+.endp .endt .zh{font-size:84px!important}.endp .endt .py{font-size:36px}.endp .endt .vi{font-size:34px}
+.endp .endw{padding:8px 16px;margin-top:10px}.endp .endw .zh{font-size:42px!important}.endp .endw .py{font-size:25px}.endp .endw .vi{font-size:25px}
+.endp .cakes{gap:60px;margin:30px 0 18px}.endp .ec{width:560px}.endp .ec .mini{height:250px}.endp .ec .mini svg{height:236px}
+.endp .ec .nm .zh{font-size:40px!important}.endp .ec .nm{font-size:24px}.endp .ec .t{font-size:52px}.endp .ec small{font-size:21px}
+.endp .ec .badge{font-size:24px;padding:6px 22px;top:-26px}.endp .ec .badge .zh{font-size:28px}
+.endp #again{font-size:34px;min-height:76px}
+.opt.good::after{content:""!important;width:120px!important;height:120px!important;right:-30px!important;top:-58px!important;z-index:3;border:none!important;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><ellipse cx='32' cy='56' rx='26' ry='5' fill='white' stroke='%234A2E2A' stroke-width='3'/><rect x='14' y='32' width='38' height='22' rx='5' fill='%23F6BFCB'/><rect x='11' y='30' width='38' height='22' rx='5' fill='none' stroke='%234A2E2A' stroke-width='3'/><path d='M10 34 Q12 28 18 28 H42 Q48 28 50 34 Q47 40 43 35 Q40 41 36 35 Q32 41 28 35 Q24 41 20 35 Q16 41 10 34Z' fill='white' stroke='%234A2E2A' stroke-width='2.6' stroke-linejoin='round'/><circle cx='30' cy='26' r='5' fill='%23E8657B' stroke='%234A2E2A' stroke-width='2.2'/><rect x='38' y='12' width='5' height='15' rx='1.5' fill='%23BFD7EA' stroke='%234A2E2A' stroke-width='2'/><path d='M40.5 4 C44 8 43.5 11 40.5 11 C37.5 11 37 8 40.5 4Z' fill='%23FFC95A' stroke='%234A2E2A' stroke-width='1.8'/><circle cx='22' cy='44' r='2' fill='%234A2E2A'/><circle cx='38' cy='44' r='2' fill='%234A2E2A'/><path d='M27 47 Q30 50 33 47' fill='none' stroke='%234A2E2A' stroke-width='2' stroke-linecap='round'/></svg>") center/contain no-repeat!important;animation:cakepop .5s cubic-bezier(.3,1.6,.5,1),bob 1.4s .5s ease-in-out infinite!important;border-radius:0!important}
+@keyframes cakepop{from{transform:scale(0) rotate(-30deg)}}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
+const INK='#4A2E2A';
+const WOB='<defs><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>';
+
 const stage=$('stage');
 const fit=()=>{window.__s=Math.min(innerWidth/1600,innerHeight/900);stage.style.setProperty('--s',window.__s)};
 addEventListener('resize',fit);fit();
@@ -257,26 +347,35 @@ const MOUSE=`<circle cx="22" cy="42" r="17" fill="#C9CDD8"/><circle cx="22" cy="
 <circle cx="50" cy="70" r="4" fill="#FF8FB1"/><path d="M45 76 Q50 80 55 76" fill="none" stroke="#5A3E55" stroke-width="2.5" stroke-linecap="round"/>
 <g stroke="#9AA0B0" stroke-width="1.6" stroke-linecap="round"><path d="M36 70 L22 67 M36 73 L22 76 M64 70 L78 67 M64 73 L78 76"/></g>
 <ellipse cx="31" cy="74" rx="5" ry="3" fill="#FFB3C9"/><ellipse cx="69" cy="74" rx="5" ry="3" fill="#FFB3C9"/>`;
-const MASC={a:BUNNY,b:MOUSE};$('mascA').innerHTML=BUNNY;$('mascB').innerHTML=MOUSE;$('spA').innerHTML=BUNNY;$('spB').innerHTML=MOUSE;$('spT').innerHTML=`<g transform="translate(0 0)">${BUNNY}</g><g transform="translate(100 0)">${MOUSE}</g>`;
+const MASC={a:BUNNY,b:MOUSE};$('mascA').innerHTML=WOB+'<g filter="url(#wob)">'+BUNNY+'</g>';$('mascB').innerHTML=WOB+'<g filter="url(#wob)">'+MOUSE+'</g>';$('spA').innerHTML=WOB+'<g filter="url(#wob)">'+BUNNY+'</g>';$('spB').innerHTML=WOB+'<g filter="url(#wob)">'+MOUSE+'</g>';$('spT').innerHTML=`<g transform="translate(0 0)">${BUNNY}</g><g transform="translate(100 0)">${MOUSE}</g>`;
 
 /* ---------- cake drawing ---------- */
-const drip=(x,y,w,c)=>{let d=`M${x} ${y} H${x+w} V${y+10}`;const n=Math.round(w/26);for(let i=n;i>0;i--){const x1=x+w*i/n,x0=x+w*(i-1)/n,h=i%2?22:12;d+=` Q${x1} ${y+h} ${(x0+x1)/2} ${y+h} Q${x0} ${y+h} ${x0} ${y+10}`}return `<path d="${d} Z" fill="${c}"/>`};
-const tier=(x,y,w,h,c,dark,cream)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${c}"/><rect x="${x}" y="${y+h-14}" width="${w}" height="14" rx="7" fill="${dark}" opacity=".35"/>${drip(x-2,y,w+4,cream)}${Array.from({length:Math.floor(w/34)},(_,i)=>`<circle cx="${x+20+i*34}" cy="${y+h-26}" r="5" fill="#fff" opacity=".8"/>`).join('')}`;
-const berry=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -12 C12 -14 16 0 0 16 C-16 0 -12 -14 0 -12Z" fill="#E8344E"/><path d="M-8 -12 L0 -6 L8 -12 L4 -17 L0 -13 L-4 -17Z" fill="#3FAE5A"/><g fill="#FFE07A"><circle cx="-4" cy="-3" r="1.4"/><circle cx="4" cy="0" r="1.4"/><circle cx="0" cy="6" r="1.4"/></g></g>`;
-const candle=(x,c)=>`<rect x="${x-6}" y="56" width="12" height="52" rx="4" fill="${c}"/><path d="M${x-6} 66 L${x+6} 74 M${x-6} 82 L${x+6} 90 M${x-6} 98 L${x+6} 106" stroke="#fff" stroke-width="3"/><path class="flame" d="M${x} 30 C${x+10} 42 ${x+8} 54 ${x} 54 C${x-8} 54 ${x-10} 42 ${x} 30Z" fill="#FFB020"/><circle cx="${x}" cy="47" r="3.5" fill="#FFF3B0"/>`;
+const drip=(x,y,w)=>{let d=`M${x} ${y+4} Q${x} ${y-6} ${x+12} ${y-6} H${x+w-12} Q${x+w} ${y-6} ${x+w} ${y+4} V${y+10}`;const n=Math.max(3,Math.round(w/34));for(let i=n;i>0;i--){const x1=x+w*i/n,x0=x+w*(i-1)/n,h=i%2?24:13;d+=` Q${x1} ${y+h} ${(x0+x1)/2} ${y+h} Q${x0} ${y+h} ${x0} ${y+10}`}
+  return `<path d="${d} Z" fill="#FFFDF6" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`};
+const tier=(x,y,w,h,c,dark)=>`<rect x="${x+5}" y="${y+5}" width="${w}" height="${h}" rx="9" fill="${c}"/>
+  <rect x="${x+5}" y="${y+h*.5}" width="${w}" height="${h*.2}" fill="${dark}" opacity=".55"/>
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="none" stroke="${INK}" stroke-width="4"/>
+  <path d="M${x+4} ${y+h*.5} Q${x+w*.5} ${y+h*.46} ${x+w-4} ${y+h*.52} M${x+4} ${y+h*.72} Q${x+w*.5} ${y+h*.68} ${x+w-4} ${y+h*.74}" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+  <path d="M${x+12} ${y+h*.82} L${x+40} ${y+h*.82}" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>${drip(x-3,y,w+6)}
+  <path d="M${x+16} ${y+3} L${x+34} ${y+1}" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+const berry=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M3 -9 C15 -11 18 3 3 18 C-12 3 -9 -11 3 -9Z" fill="#E8657B"/><path d="M0 -12 C12 -14 16 0 0 16 C-16 0 -12 -14 0 -12Z" fill="none" stroke="${INK}" stroke-width="2.6"/>
+  <path d="M-9 -12 L0 -6 L9 -12 L4 -18 L0 -13 L-4 -18Z" fill="#A8D57A" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/><g fill="${INK}"><circle cx="-4" cy="-2" r="1.3"/><circle cx="4" cy="1" r="1.3"/><circle cx="0" cy="7" r="1.3"/></g><path d="M-6 -4 Q-7 2 -4 6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`;
+const candle=(x,c)=>`<rect x="${x-4}" y="60" width="12" height="50" rx="3" fill="${c}"/><rect x="${x-6}" y="56" width="12" height="52" rx="3" fill="none" stroke="${INK}" stroke-width="3"/>
+  <path d="M${x-6} 70 L${x+6} 78 M${x-6} 86 L${x+6} 94" stroke="${INK}" stroke-width="2.2"/><path d="M${x} 56 V48" stroke="${INK}" stroke-width="2.5"/>
+  <path class="flame" d="M${x} 24 C${x+11} 36 ${x+9} 50 ${x} 50 C${x-9} 50 ${x-11} 36 ${x} 24Z" fill="#FFC95A" stroke="${INK}" stroke-width="2.6"/><path d="M${x} 36 C${x+4} 41 ${x+3} 46 ${x} 46 C${x-3} 46 ${x-4} 41 ${x} 36Z" fill="#FFF1B8"/>`;
 function cakeSVG(p){
-  return `<svg viewBox="0 0 320 340" aria-hidden="true">
-  <ellipse cx="160" cy="326" rx="150" ry="13" fill="#fff" stroke="${p.plate}" stroke-width="5"/>
-  <g class="L" data-l="0">${tier(32,236,256,80,p.t1,p.d1,p.cream)}
-    <ellipse cx="128" cy="282" rx="7" ry="9" fill="#5A3E3B"/><ellipse cx="192" cy="282" rx="7" ry="9" fill="#5A3E3B"/><circle cx="130" cy="279" r="2.5" fill="#fff"/><circle cx="194" cy="279" r="2.5" fill="#fff"/>
-    <path d="M150 294 Q160 304 170 294" fill="none" stroke="#5A3E3B" stroke-width="4" stroke-linecap="round"/><ellipse cx="108" cy="298" rx="11" ry="6" fill="#FF8FA8" opacity=".8"/><ellipse cx="212" cy="298" rx="11" ry="6" fill="#FF8FA8" opacity=".8"/></g>
-  <g class="L" data-l="1">${tier(62,170,196,70,p.t2,p.d2,p.cream)}</g>
-  <g class="L" data-l="2">${tier(94,110,132,64,p.t3,p.d3,p.cream)}</g>
-  <g class="L" data-l="3">${berry(110,110,1.05)}${berry(210,110,1.05)}${berry(72,172,.95)}${berry(248,172,.95)}${berry(44,238,.95)}${berry(276,238,.95)}${berry(160,114,.9)}</g>
-  <g class="L" data-l="4">${candle(126,'#7AC7F0')}${candle(160,'#FF8FB1')}${candle(194,'#9CE0B0')}</g></svg>`;
+  return `<svg viewBox="0 0 320 340" aria-hidden="true">${WOB}<g filter="url(#wob)">
+  <ellipse cx="165" cy="330" rx="150" ry="13" fill="${p.plate}" opacity=".5"/><ellipse cx="160" cy="326" rx="150" ry="13" fill="#fff" stroke="${INK}" stroke-width="4"/>
+  <g class="L" data-l="0">${tier(32,236,256,80,p.t1,p.d1)}
+    <circle cx="128" cy="286" r="5" fill="${INK}"/><circle cx="192" cy="286" r="5" fill="${INK}"/>
+    <path d="M150 296 Q160 304 170 296" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="110" cy="298" rx="10" ry="5" fill="#E8657B" opacity=".45"/><ellipse cx="210" cy="298" rx="10" ry="5" fill="#E8657B" opacity=".45"/></g>
+  <g class="L" data-l="1">${tier(62,170,196,70,p.t2,p.d2)}</g>
+  <g class="L" data-l="2">${tier(94,110,132,64,p.t3,p.d3)}</g>
+  <g class="L" data-l="3">${berry(110,108,1.05)}${berry(210,108,1.05)}${berry(72,170,.95)}${berry(248,170,.95)}${berry(44,236,.95)}${berry(276,236,.95)}${berry(160,112,.9)}</g>
+  <g class="L" data-l="4">${candle(126,'#BFD7EA')}${candle(160,'#F4B6C2')}${candle(194,'#CDE8C6')}</g></g></svg>`;
 }
-const PAL={a:{t1:'#FFB3C9',d1:'#E86A92',t2:'#FFF1C2',d2:'#E0B84E',t3:'#FFD3E2',d3:'#E86A92',cream:'#FFFFFF',plate:'#FF8FB1'},
-           b:{t1:'#BFE0FF',d1:'#5A93D6',t2:'#E3D6FF',d2:'#8E78D6',t3:'#D6F2E6',d3:'#3DB878',cream:'#FFFFFF',plate:'#8EC5FF'}};
+const PAL={a:{t1:'#F6BFCB',d1:'#E8879B',t2:'#FFE7B0',d2:'#E8BE6A',t3:'#F9D3DC',d3:'#E8879B',plate:'#F6BFCB'},
+           b:{t1:'#D9B391',d1:'#A4755A',t2:'#FFF0D2',d2:'#E8CFA0',t3:'#C99D79',d3:'#8C5E45',plate:'#C9DDED'}};
 setTimeout(()=>{const c=document.getElementById('spC');if(c)c.outerHTML=cakeSVG(PAL.a).replaceAll('class="L"','class="L show"').replace('<svg ','<svg id="spC" ')},0);
 const STEPS=[{zh:'第一层',py:'dì yī céng',vi:'Tầng thứ nhất'},{zh:'第二层',py:'dì èr céng',vi:'Tầng thứ hai'},{zh:'第三层',py:'dì sān céng',vi:'Tầng thứ ba'},{zh:'草莓',py:'cǎoméi',vi:'Dâu tây'},{zh:'蜡烛',py:'làzhú',vi:'Nến'}];
 const STEPIMG=[`<g transform="translate(-5 -150) scale(.5)">${tier(32,236,256,80,'#FFB3C9','#E86A92','#fff')}</g>`,`<g transform="translate(-15 -110) scale(.58)">${tier(62,170,196,70,'#FFE3A3','#E0A82E','#fff')}</g>`,
@@ -308,10 +407,10 @@ const DQ=[
  ['我 ＿＿ 点上课。','Wǒ ___ diǎn shàngkè.','Tôi vào học (lên lớp) lúc 8 giờ.',[Z('八','bā'),Z('月','yuè'),Z('号','hào'),Z('刻','kè')],['上课']],
  ['上午我有课，下午 ＿＿ 有课。','Shàngwǔ wǒ yǒu kè, xiàwǔ ___ yǒu kè.','Buổi sáng tôi có tiết, buổi chiều cũng có tiết.',[Z('也','yě'),Z('几','jǐ'),Z('点','diǎn'),Z('号','hào')],['也','上午','下午']]];
 const EQ=[
- ['你几点睡觉？','Nǐ jǐ diǎn shuìjiào?','Mấy giờ bạn đi ngủ?',[Z('我十点半睡觉。','Wǒ shí diǎn bàn shuìjiào.'),Z('我七点吃早饭。','Wǒ qī diǎn chī zǎofàn.'),Z('明天星期一。','Míngtiān xīngqīyī.'),Z('我没有课。','Wǒ méiyǒu kè.')],['睡觉']],
+ ['你几点睡觉？','Nǐ jǐ diǎn shuìjiào?','Mấy giờ bạn đi ngủ?',[Z('我十点半睡觉。','Wǒ shí diǎn bàn shuìjiào.'),Z('明天是我的生日。','Míngtiān shì wǒ de shēngrì.'),Z('明天星期一。','Míngtiān xīngqīyī.'),Z('我没有课。','Wǒ méiyǒu kè.')],['睡觉']],
  ['今天星期几？','Jīntiān xīngqī jǐ?','Hôm nay là thứ mấy?',[Z('今天星期二。','Jīntiān xīngqī\'èr.'),Z('现在两点。','Xiànzài liǎng diǎn.'),Z('我有课。','Wǒ yǒu kè.'),Z('十月一号。','Shí yuè yī hào.')],['星期','几']],
  ['你几点洗澡？','Nǐ jǐ diǎn xǐzǎo?','Mấy giờ bạn tắm?',[Z('我晚上八点洗澡。','Wǒ wǎnshang bā diǎn xǐzǎo.'),Z('今天星期五。','Jīntiān xīngqīwǔ.'),Z('是我的生日。','Shì wǒ de shēngrì.'),Z('我们没有课。','Wǒmen méiyǒu kè.')],['洗澡']],
- ['下午你有课吗？','Xiàwǔ nǐ yǒu kè ma?','Buổi chiều bạn có tiết học không?',[Z('没有，下午没有课。','Méiyǒu, xiàwǔ méiyǒu kè.'),Z('现在四点。','Xiànzài sì diǎn.'),Z('星期天。','Xīngqītiān.'),Z('我七点起床。','Wǒ qī diǎn qǐchuáng.')],['下午','有']],
+ ['下午你有课吗？','Xiàwǔ nǐ yǒu kè ma?','Buổi chiều bạn có tiết học không?',[Z('没有，下午没有课。','Méiyǒu, xiàwǔ méiyǒu kè.'),Z('现在四点。','Xiànzài sì diǎn.'),Z('星期日。','Xīngqīrì.'),Z('我七点起床。','Wǒ qī diǎn qǐchuáng.')],['下午','有']],
  ['几点下课？','Jǐ diǎn xiàkè?','Mấy giờ tan học?',[Z('十一点半下课。','Shíyī diǎn bàn xiàkè.'),Z('十二月三号。','Shí\'èr yuè sān hào.'),Z('星期四。','Xīngqīsì.'),Z('我吃早饭。','Wǒ chī zǎofàn.')],['下课']],
 ['现在几点？','Xiànzài jǐ diǎn?','Bây giờ là mấy giờ?',[Z('现在七点一刻。','Xiànzài qī diǎn yí kè.'),Z('我有课。','Wǒ yǒu kè.'),Z('明天星期三。','Míngtiān xīngqīsān.'),Z('十二月三号。','Shí\'èr yuè sān hào.')],['现在','几']],
  ['你几点起床？','Nǐ jǐ diǎn qǐchuáng?','Mấy giờ bạn thức dậy?',[Z('我六点半起床。','Wǒ liù diǎn bàn qǐchuáng.'),Z('今天星期一。','Jīntiān xīngqīyī.'),Z('我没有课。','Wǒ méiyǒu kè.'),Z('是我的生日。','Shì wǒ de shēngrì.')],['起床']],
@@ -336,7 +435,7 @@ function tstr(h,m){const [hz,hp]=hour(h);let z=hz+'点',p=hp+' diǎn';
   else if(m>0&&m<10){z+='零'+U[m]+'分';p+=' líng '+UP[m]+' fēn'}else if(m){const [mz,mp]=num(m);z+=mz;p+=' '+mp}return [z,p]}
 const cap=x=>x[0].toUpperCase()+x.slice(1);
 const hm=(h,m)=>h+':'+String(m).padStart(2,'0');
-const WD=['一','二','三','四','五','六','天'],WP=['yī',"'èr",'sān','sì','wǔ','liù','tiān'],WV=['thứ Hai','thứ Ba','thứ Tư','thứ Năm','thứ Sáu','thứ Bảy','Chủ nhật'];
+const WD=['一','二','三','四','五','六','日'],WP=['yī',"'èr",'sān','sì','wǔ','liù','rì'],WV=['thứ Hai','thứ Ba','thứ Tư','thứ Năm','thứ Sáu','thứ Bảy','Chủ nhật'];
 const DIFF=['', '', ''];
 function gTimeFill(kind,h){const [hz,hp]=hour(h);
   if(kind==='t15')return [`现在${hz}点一 ＿＿。`,`Xiànzài ${hp} diǎn yí ___.`,`Bây giờ là ${hm(h,15)}.`,[Z('刻','kè'),Z('半','bàn'),Z('分','fēn'),Z('号','hào')],['刻']];
@@ -347,16 +446,16 @@ function gWeekFill(d){const os=[d,...shuf([0,1,2,3,4,5,6].filter(x=>x!==d)).slic
   return ['今天星期 ＿＿。','Jīntiān xīngqī ___.',`Hôm nay là ${WV[d]}.`,os,['星期']]}
 function gMonthFill(M,D){const [dz,dp]=num(D),[mz,mp]=num(M);const pool=shuf([...Array(12)].map((_,i)=>i+1).filter(x=>x!==M)).slice(0,3);
   return [`＿＿ 月${dz}号。`,`___ yuè ${dp} hào.`,`Ngày ${D} tháng ${M}.`,[Z(mz,mp),...pool.map(x=>Z(...num(x)))],['月','号']]}
-function gTimeAns(h,m){const c=tstr(h,m);const alts=new Map();const add=(a,b)=>{const t=tstr(a,b);if(t[0]!==c[0])alts.set(t[0],t)};
-  add(h%12+1,m);add(h,m===15?45:m===45?15:m===30?0:30);add(h===1?3:h-1,m);add(h,m===0?30:0);
-  const ds=[...alts.values()].slice(0,3).map(t=>Z('现在'+t[0]+'。','Xiànzài '+t[1]+'.'));
-  return ['现在几点？','Xiànzài jǐ diǎn?',`Bây giờ là mấy giờ? ⏰ ${hm(h,m)}`,[Z('现在'+c[0]+'。','Xiànzài '+c[1]+'.'),...ds],['现在','几']]}
-function gWeekAns(d){const n=d+1;const W=x=>Z('明天星期'+WD[x]+'。','Míngtiān xīngqī'+WP[x]+'.');
-  return ['明天星期几？','Míngtiān xīngqī jǐ?',`Ngày mai là thứ mấy? (Hôm nay là ${WV[d]})`,[W(n),Z('今天星期'+WD[d]+'。','Jīntiān xīngqī'+WP[d]+'.'),W((n+1)%7),W((d+6)%7)],['星期','几']]}
-function gBirthAns(M,D){const [mz,mp]=num(M),[dz,dp]=num(D),M2=M%12+1,[m2z,m2p]=num(M2);
-  return ['你的生日是几月几号？','Nǐ de shēngrì shì jǐ yuè jǐ hào?',`Sinh nhật là ngày mấy tháng mấy? 🎂 ${D}/${M}`,
-   [Z(`我的生日是${mz}月${dz}号。`,`Wǒ de shēngrì shì ${mp} yuè ${dp} hào.`),Z(`我的生日是${m2z}月${dz}号。`,`Wǒ de shēngrì shì ${m2p} yuè ${dp} hào.`),
-    Z(`我的生日是${mz}点${dz}分。`,`Wǒ de shēngrì shì ${mp} diǎn ${dp} fēn.`),Z(`我的生日是星期${WD[M%7]}。`,`Wǒ de shēngrì shì xīngqī${WP[M%7]}.`)],['生日','月']]}
+const NOFIT=[['我明天没有课。','Wǒ míngtiān méiyǒu kè.','none'],['我明天有课。','Wǒ míngtiān yǒu kè.','none'],['明天是我的生日。','Míngtiān shì wǒ de shēngrì.','date'],
+ ['我们没有课。','Wǒmen méiyǒu kè.','none'],['我晚上洗澡。','Wǒ wǎnshang xǐzǎo.','none'],['我六点半起床。','Wǒ liù diǎn bàn qǐchuáng.','time'],['我七点吃早饭。','Wǒ qī diǎn chī zǎofàn.','time'],
+ ['今天星期三。','Jīntiān xīngqīsān.','week'],['十二月三号。','Shí\'èr yuè sān hào.','date'],['我有课。','Wǒ yǒu kè.','none']];
+const nofit=(no,k)=>shuf(NOFIT.filter(x=>!no.includes(x[2]))).slice(0,k).map(x=>Z(x[0],x[1]));
+function gTimeAns(h,m){const c=tstr(h,m);
+  return ['现在几点？','Xiànzài jǐ diǎn?',`CLK:⏰ ${hm(h,m)}`,[Z('现在'+c[0]+'。','Xiànzài '+c[1]+'.'),...nofit(['time'],3)],['现在','几']]}
+function gWeekAns(d){const n=d+1;
+  return [`今天星期${WD[d]}，明天星期几？`,`Jīntiān xīngqī${WP[d]}, míngtiān xīngqī jǐ?`,'',[Z('明天星期'+WD[n]+'。','Míngtiān xīngqī'+WP[n]+'.'),...nofit(['week'],3)],['星期','几']]}
+function gBirthAns(M,D){const [mz,mp]=num(M),[dz,dp]=num(D);
+  return ['你的生日是几月几号？','Nǐ de shēngrì shì jǐ yuè jǐ hào?',`CLK:🎂 ${D}/${M}`,[Z(`我的生日是${mz}月${dz}号。`,`Wǒ de shēngrì shì ${mp} yuè ${dp} hào.`),...nofit(['date'],3)],['生日','月']]}
 const two=(n,lo=0)=>{const a=lo+R(n);let b=lo+R(n);while(b===a)b=lo+R(n);return [a,b]};
 const GEN_D={t15:()=>{const [a,b]=two(12,1);return [gTimeFill('t15',a),gTimeFill('t15',b)]},t30:()=>{const [a,b]=two(12,1);return [gTimeFill('t30',a),gTimeFill('t30',b)]},
   t45:()=>{const [a,b]=two(12,1);return [gTimeFill('t45',a),gTimeFill('t45',b)]},t0x:()=>{const [a,b]=two(12,1);return [gTimeFill('t0x',a),gTimeFill('t0x',b)]},
@@ -374,7 +473,7 @@ function tryQS(strict){
   const mkA=v=>{const c=V(v[2]);const pool=shuf(VOC.filter(x=>!vis.includes(x[2])&&cls(x)===cls(v)).map(x=>x[2]).concat(VI_X)).slice(0,3).map(V);return {id:'V'+v[0],zh:v[0],py:v[1],vi:'nghĩa là gì?',...pack([c,...pool],c)}};
   const mkB=v=>{const c=Z(v[0],v[1]);const pool=shuf(VOC.filter(x=>!zhs.includes(x[0])&&cls(x)===cls(v)).map(x=>Z(x[0],x[1])).concat(cls(v)===2?ZH_X.map(x=>Z(x[0],x[1])):[])).slice(0,3);
     return {id:'V'+v[0],vi:`“${v[2][0].toUpperCase()+v[2].slice(1)}” tiếng Trung là gì?`,...pack([c,...pool],c)}};
-  const mk=(q,id,vi)=>({id,vi,zh:q[0],py:q[1],m:q[2],...pack(q[3],q[3][0])});
+  const mk=(q,id,vi)=>{const e=vi==='Chọn câu trả lời phù hợp';return {id,vi,zh:q[0],py:q[1],m:e?undefined:q[2],clk:e&&q[2].startsWith('CLK:')?q[2].slice(4):undefined,...pack(q[3],q[3][0])}};
   const simD=(a,b)=>a[3][0].zh.length===b[3][0].zh.length&&Math.abs(a[0].length-b[0].length)<=3;
   const simE=(a,b)=>Math.abs(a[0].length-b[0].length)<=3&&Math.abs(a[3][0].zh.length-b[3][0].zh.length)<=3;
   const pairS=(list,key,sim)=>{const L=fresh(list.map((q,i)=>({id:key+i,q})));for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const x=L[i],y=L[j];
@@ -416,7 +515,7 @@ function render(){
   S.qs.forEach((_,j)=>$('g'+j).className=(j<S.i?(j%2?'b':'a'):'')+(j===S.i?' now':''));
   $('qbox').classList.toggle('b',k==='b');$('qn').textContent=S.i+1;
   const vi=q.vi?`<div class="vi">${q.vi}</div>`:'',after=q.vi&&q.vi.startsWith('nghĩa');
-  $('ask').innerHTML=(after?'':vi)+(q.zh?`<span class="zh${q.zh.length>13?' xl':q.zh.length>9?' l':''}">${q.zh}</span>`:'')+(q.py?`<span class="py">${q.py}</span>`:'')+(q.m?`<span class="mean">“${q.m}”</span>`:'')+(after?vi:'');
+  $('ask').innerHTML=(after?'':vi)+(q.zh?`<span class="zh${q.zh.length>13?' xl':q.zh.length>9?' l':''}">${q.zh}</span>`:'')+(q.py?`<span class="py">${q.py}</span>`:'')+(q.clk?`<span class="clk">${q.clk}</span>`:'')+(q.m?`<span class="mean">“${q.m}”</span>`:'')+(after?vi:'');
   $('opts').innerHTML=q.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="k">${j+1}</span>${o.zh?`<span class="zh${o.zh.length>5?' l':''}">${o.zh}</span><span class="py">${o.py}</span>`:`<span class="vi">${o.vi}</span>`}</button>`).join('');
   $('next').hidden=true;$('pause').hidden=false;$('pause').textContent='⏸ Tạm dừng';$('qbox').classList.remove('paused');clocks();fitAll();requestAnimationFrame(fitAll);setTimeout(fitAll,250);
 }
