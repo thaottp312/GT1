@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下馆子 · Đi ăn nhà hàng</title>
+<meta name="claude:search" content="A five-question Chinese classroom game set in a five-star restaurant. Each correct answer serves one dish onto a round table; after five questions the meal is served with a closing greeting. Questions cover meaning, translation, measure words, sentence ordering and choosing a reply, each with a 20-second timer, in a compact landscape layout for projecting.">
+<style>
+:root{--bg:#FFF6E0;--card:#fff;--ink:#5B4545;--soft:#8A7B7B;--green:#2E8F6C;--mint:#DDF3E8;--pink:#F28B8B;--sun:#FFD66B;--line:#F5D98A}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Calibri,Carlito,"Segoe UI",Arial,sans-serif;overflow:hidden}
+.zh{font-family:SimSun,"宋体","Songti SC",STSong,serif;font-weight:400}
+.py{color:var(--green);font-weight:700;font-family:Calibri,Carlito,Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.btn{border:0;border-radius:99px;padding:8px 22px;font-weight:700;font-size:17px;background:var(--sun);color:#5B4545;box-shadow:0 3px 0 #e3b23f}
+.btn.alt{background:var(--mint);box-shadow:0 3px 0 #8FD3B6}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+#app{height:100vh;display:flex;flex-direction:column;position:relative}
+#screen{position:relative;z-index:1}
+#deco svg{position:absolute;z-index:0;pointer-events:none}
+#floor{position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(90deg,#F3DDB8 0 60px,#EED3A8 60px 120px);z-index:0}
+@media(max-width:1000px){#deco{display:none}}
+header{background:var(--pink);color:#fff;display:flex;align-items:center;gap:12px;padding:6px 16px;flex:none}
+header .t{font-size:22px;font-weight:700}
+header .t .zh{font-size:24px}
+header .t .py{color:#fff;font-size:26px;margin-left:6px}
+#fs{margin-left:auto;background:#fff3;border:2px solid #fff8;border-radius:99px;padding:3px 12px;color:#fff;font-size:14px}
+#screen{flex:1;min-height:0;padding:10px 16px 84px;display:flex;flex-direction:column;gap:10px}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="deco" aria-hidden="true">
+ <div id="floor"></div>
+ <svg style="left:18px;top:44px" width="56" height="104" viewBox="0 0 60 110"><path d="M30 0v18" stroke="#B5523B" stroke-width="3"/><rect x="18" y="16" width="24" height="6" rx="2" fill="#F5B700"/><ellipse cx="30" cy="48" rx="26" ry="28" fill="#E06666"/><path d="M30 20v56M16 26q-8 22 0 44M44 26q8 22 0 44" stroke="#C94F4F" stroke-width="2" fill="none"/><rect x="18" y="74" width="24" height="6" rx="2" fill="#F5B700"/><path d="M26 80v22M30 80v26M34 80v22" stroke="#F5B700" stroke-width="2"/></svg>
+ <svg style="right:18px;top:44px" width="56" height="104" viewBox="0 0 60 110"><path d="M30 0v18" stroke="#B5523B" stroke-width="3"/><rect x="18" y="16" width="24" height="6" rx="2" fill="#F5B700"/><ellipse cx="30" cy="48" rx="26" ry="28" fill="#E06666"/><path d="M30 20v56M16 26q-8 22 0 44M44 26q8 22 0 44" stroke="#C94F4F" stroke-width="2" fill="none"/><rect x="18" y="74" width="24" height="6" rx="2" fill="#F5B700"/><path d="M26 80v22M30 80v26M34 80v22" stroke="#F5B700" stroke-width="2"/></svg>
+ <svg style="left:10px;bottom:14px" width="80" height="120" viewBox="0 0 80 120"><path d="M40 70C20 60 8 40 12 22c14 8 24 24 28 48zM40 70c4-26 16-44 34-52 2 20-12 42-34 52zM40 72C36 46 38 20 40 6c8 18 8 44 0 66z" fill="#6BBF59"/><path d="M20 70h40l-6 46H26z" fill="#F28B8B"/><rect x="16" y="66" width="48" height="10" rx="4" fill="#E07A7A"/></svg>
+ <svg style="right:8px;bottom:12px" width="86" height="130" viewBox="0 0 86 130"><path d="M18 128L30 40M68 128L56 40" stroke="#B5823B" stroke-width="5"/><rect x="8" y="8" width="70" height="78" rx="6" fill="#5B4545" stroke="#B5823B" stroke-width="5"/><text x="43" y="34" text-anchor="middle" font-size="18" fill="#FFD66B" font-family="SimSun,serif">菜单</text><path d="M18 48h36M18 60h28M18 72h34" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><circle cx="64" cy="48" r="3" fill="#F28B8B"/><circle cx="64" cy="60" r="3" fill="#8FD3B6"/><circle cx="64" cy="72" r="3" fill="#FFD66B"/></svg>
+ <svg style="left:22px;top:50%" width="62" height="56" viewBox="0 0 62 56"><path d="M8 24h40c0 16-8 26-20 26S8 40 8 24z" fill="#8FD3B6"/><path d="M48 28c8 0 10 10 2 12" stroke="#8FD3B6" stroke-width="4" fill="none"/><rect x="20" y="16" width="16" height="8" rx="3" fill="#6FBF9F"/><path d="M8 30L0 22" stroke="#8FD3B6" stroke-width="5" stroke-linecap="round"/><path d="M22 10q-4-5 0-10M32 10q-4-5 0-10" stroke="#c9b8b0" stroke-width="2" fill="none"/></svg>
+ <svg style="right:24px;top:50%" width="56" height="56" viewBox="0 0 56 56"><ellipse cx="28" cy="34" rx="24" ry="14" fill="#fff" stroke="#F28B8B" stroke-width="3"/><path d="M8 30q20 14 40 0" stroke="#F28B8B" stroke-width="2" fill="none"/><path d="M14 4l18 26M24 2l14 28" stroke="#B5523B" stroke-width="3" stroke-linecap="round"/></svg>
+</div>
+<header><div class="t"><span class="py" style="margin:0 6px 0 0">Jīntiān xià guǎnzi</span><span class="zh">今天下馆子</span> · Hôm nay đi ăn nhà hàng</div><button id="fs">⛶ Toàn màn hình</button></header>
+<style>
+/* cover */
+#cover{flex:1;display:flex;align-items:center;justify-content:center;gap:28px}
+#cover svg{height:100%;max-height:440px;width:auto;flex:none}
+#cover .txt{max-width:480px;text-align:center}
+#cover .stars{color:#F5B700;font-size:30px;letter-spacing:4px}
+#cover h2{margin:4px 0;font-size:30px}
+#cover p{margin:6px 0}
+/* game */
+#strip{flex:none;display:flex;align-items:center;gap:10px;background:var(--mint);border-radius:16px;padding:4px 14px;min-height:72px}
+#strip .lbl{font-weight:700;color:var(--green);font-size:17px}
+.dsh{min-width:80px;padding:0 4px;text-align:center;line-height:1.1;white-space:nowrap}.dsh svg{width:58px;height:50px;display:none}.dsh.on svg{display:block;margin:auto}
+.dsh .n{display:inline-flex;width:40px;height:40px;border-radius:50%;border:2px dashed #E8CFA0;color:#C9B27A;font-weight:700;align-items:center;justify-content:center;background:#fff}.dsh.on .n{display:none}
+.dsh small{display:block;font-size:17px;color:var(--green);font-weight:700;visibility:hidden}.dsh.on small{visibility:visible}
+#toast{margin-left:auto;background:#fff;border-radius:12px;padding:4px 12px;font-weight:700;white-space:nowrap;display:none}
+.dish{display:none}.on .dish{display:inline}.on .ph{display:none}
+#card{flex:1 1 0;min-height:0;width:100%;max-width:1100px;margin:0 auto;background:var(--card);border-radius:22px;padding:14px 18px;display:flex;flex-direction:column;box-shadow:0 4px 0 var(--line)}
+.top{display:flex;gap:10px;align-items:center}
+.tag{background:var(--sun);border-radius:99px;padding:2px 16px;font-weight:700;font-size:22px}
+.kind{color:var(--ink);font-weight:700;font-size:22px}
+.timer{display:flex;align-items:center;gap:8px;margin:6px 0 2px}
+.bar{flex:1;height:10px;border-radius:99px;background:#F6EBD0;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--sun)}
+.bar.low i{background:var(--pink)}
+.sec{font-weight:700;font-size:20px;width:2em;text-align:right}
+.prompt{text-align:center;margin:2px 0 8px;line-height:1.2}
+.prompt .zh.big{font-size:38px}.prompt .py.big{font-size:44px;display:block}
+.prompt .vi{font-size:34px;font-weight:700}.prompt .hint{color:var(--soft);font-weight:700}
+.opts{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:4px}
+.opt{width:236px;aspect-ratio:1/.82;background:var(--bg);border:3px solid var(--line);border-radius:24px;padding:8px;text-align:center;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 5px 0 var(--line)}.opt:active{transform:translateY(3px);box-shadow:none}
+.opt .py{display:block;font-size:27px}.opt .zh{display:block;font-size:24px;word-break:keep-all}.opt.short .py{font-size:36px}.opt.short .zh{font-size:44px}.opt .vi{font-size:27px;font-weight:700}
+.opt.ok{background:#5DBB94;border-color:#4FAE86;color:#fff;box-shadow:0 5px 0 #3f9c76}.opt.no{background:var(--pink);border-color:#e07a7a;color:#fff}
+.opt.ok .py,.opt.no .py{color:#fff}
+.build{min-height:58px;border:2px dashed var(--line);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-bottom:8px}
+.build:empty::before{content:"Bấm các thẻ theo đúng thứ tự";color:var(--soft)}
+.build.ok{border-color:#4FAE86;background:#E3F6EC}.build.no{border-color:var(--pink)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{background:var(--mint);border:2px solid #8FD3B6;border-radius:12px;padding:3px 12px}
+.tile .py{display:block;font-size:27px}.tile .zh{display:block;font-size:23px}
+.tile.used{visibility:hidden}
+.fb{margin-top:16px;text-align:center}
+.msg{font-weight:700;font-size:22px}.msg.good{color:var(--green)}.msg.bad{color:#d65b5b}
+.endcard{gap:8px}.endtop{text-align:center}
+.stats{display:flex;gap:10px;justify-content:center}.stats div{background:var(--bg);border-radius:14px;padding:4px 18px;text-align:center;font-weight:700;color:var(--soft)}.stats b{display:block;font-size:26px;color:var(--ink)}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.cols>div{display:flex;flex-direction:column;min-height:0}
+.cols h3{margin:0 0 4px;font-size:22px}.list{flex:1;overflow:auto;background:var(--bg);border-radius:14px;padding:8px}
+.err{border-bottom:1px dashed var(--line);padding:6px 0;font-size:19px;line-height:1.35}.err .py{font-size:21px}.err .zh{font-size:20px}.good{color:var(--green)}.muted{color:var(--soft)}
+.rank{margin:0;padding:0;list-style:none}.rank li{display:grid;grid-template-columns:34px 1fr auto 64px;gap:8px;padding:5px 8px;border-radius:10px;font-size:21px}.rank li.me{background:var(--sun)}
+.save input{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:99px;padding:6px 14px;width:200px}
+.end{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.end .py.big{font-size:44px}.end .zh.big{font-size:40px;color:var(--pink)}
+</style>
+<div id="screen"></div>
+</div>
+<script>
+{
+const DISHES=[["面条儿","miàntiáor","mì"],["饺子","jiǎozi","sủi cảo"],["红烧牛肉","hóngshāo niúròu","bò kho tàu"],["酸辣汤","suānlàtāng","canh chua cay"],["奶茶","nǎichá","trà sữa"]];
+// Question bank: one question of each type is drawn at random every round.
+// For choice questions the first option is the correct one; order tiles are listed in the correct order.
+const BANK=[
+ {kind:"Chọn nghĩa tiếng Việt",make:([zh,py,...o])=>({type:"choice",prompt:`<span class="py big">${py}</span><span class="zh big">${zh}</span>`,opts:o.map(v=>[v])}),
+  items:[["打包","dǎbāo","gói mang về","thanh toán","nếm thử","gọi món"],
+   ["结账","jiézhàng","thanh toán","gói mang về","gọi món","tiền lẻ"],
+   ["尝","cháng","nếm thử","uống","gọi món","ngon"],
+   ["勺子","sháozi","cái thìa","khăn giấy","cái bát","đôi đũa"],
+   ["餐巾纸","cānjīnzhǐ","khăn giấy ăn","cái thìa","thực đơn","cái bát"],
+   ["零钱","língqián","tiền lẻ","tổng cộng","thanh toán","gói mang về"],
+   ["主食","zhǔshí","món chính (cơm, mì…)","đồ uống","món canh","đồ dùng ăn uống"],
+   ["好吃","hǎochī","ngon","đói","đắt","nếm thử"],
+   ["服务员","fúwùyuán","người phục vụ","khách hàng","đầu bếp","bạn học"],
+   ["一共","yígòng","tổng cộng","tiền lẻ","một cái","còn nữa"]]},
+ {kind:"Chọn câu tiếng Trung",make:([vi,...o])=>({type:"choice",prompt:`<span class="vi">“${vi}”</span>`,opts:o}),
+  items:[["Phục vụ ơi, thanh toán!",["服务员，结账！","Fúwùyuán, jiézhàng!"],["服务员，打包！","Fúwùyuán, dǎbāo!"],["服务员，点菜！","Fúwùyuán, diǎncài!"],["服务员，你好！","Fúwùyuán, nǐ hǎo!"]],
+   ["Món này, xin gói mang về.",["这个菜，请打包。","Zhège cài, qǐng dǎbāo."],["这个菜，很好吃。","Zhège cài, hěn hǎochī."],["这个菜，多少钱？","Zhège cài, duōshao qián?"],["请给我一个勺子。","Qǐng gěi wǒ yí ge sháozi."]],
+   ["Các bạn ăn gì?",["你们吃点儿什么？","Nǐmen chī diǎnr shénme?"],["你们喝点儿什么？","Nǐmen hē diǎnr shénme?"],["你们好吗？","Nǐmen hǎo ma?"],["你们去哪儿？","Nǐmen qù nǎr?"]],
+   ["Uống gì?",["喝点儿什么？","Hē diǎnr shénme?"],["吃点儿什么？","Chī diǎnr shénme?"],["还有哪个？","Hái yǒu nǎge?"],["多少钱？","Duōshao qián?"]],
+   ["Ngon lắm, bạn nếm thử đi.",["很好吃，你尝尝。","Hěn hǎochī, nǐ chángchang."],["很好吃，请打包。","Hěn hǎochī, qǐng dǎbāo."],["不好吃，你别吃。","Bù hǎochī, nǐ bié chī."],["你吃饭了吗？","Nǐ chīfàn le ma?"]],
+   ["Tổng cộng bao nhiêu tiền?",["一共多少钱？","Yígòng duōshao qián?"],["一共一百块。","Yígòng yìbǎi kuài."],["一个多少钱？","Yí ge duōshao qián?"],["你有零钱吗？","Nǐ yǒu língqián ma?"]],
+   ["Còn món nào nữa?",["还有哪个？","Hái yǒu nǎge?"],["你要哪个？","Nǐ yào nǎge?"],["哪个好吃？","Nǎge hǎochī?"],["这是哪个？","Zhè shì nǎge?"]]]},
+ {kind:"Chọn lượng từ",make:([py,zh,vi,...o])=>({type:"choice",prompt:`<span class="py big">${py}</span><span class="zh big">${zh}</span> <span class="hint" style="font-size:22px">· ${vi}</span>`,opts:o}),
+  items:[["yī ___ miàntiáor","一 ＿ 面条儿","một bát mì",["碗","wǎn"],["张","zhāng"],["个","gè"],["杯","bēi"]],
+   ["yī ___ cānjīnzhǐ","一 ＿ 餐巾纸","một tờ khăn giấy",["张","zhāng"],["碗","wǎn"],["个","gè"],["杯","bēi"]],
+   ["yī ___ sháozi","一 ＿ 勺子","một cái thìa",["个","gè"],["张","zhāng"],["碗","wǎn"],["杯","bēi"]],
+   ["yī ___ mǐfàn","一 ＿ 米饭","một bát cơm",["碗","wǎn"],["张","zhāng"],["杯","bēi"],["本","běn"]],
+   ["yī ___ nǎichá","一 ＿ 奶茶","một cốc trà sữa",["杯","bēi"],["张","zhāng"],["碗","wǎn"],["本","běn"]]]},
+ {kind:"Sắp xếp thành câu",make:([vi,zh,py,...tiles])=>({type:"order",prompt:`<span class="vi" style="font-size:36px">${vi}</span>`,tiles,full:[zh,py]}),
+  items:[["Phục vụ ơi, cho tôi một cái thìa.","服务员，请给我一个勺子。","Fúwùyuán, qǐng gěi wǒ yí ge sháozi.",["服务员，","fúwùyuán,"],["请","qǐng"],["给我","gěi wǒ"],["一个","yí ge"],["勺子","sháozi"]],
+   ["Tôi muốn một bát mì.","我要一碗面条儿。","Wǒ yào yì wǎn miàntiáor.",["我","wǒ"],["要","yào"],["一碗","yì wǎn"],["面条儿","miàntiáor"]],
+   ["Các bạn ăn gì?","你们吃点儿什么？","Nǐmen chī diǎnr shénme?",["你们","nǐmen"],["吃","chī"],["点儿","diǎnr"],["什么","shénme"]],
+   ["Chúng tôi hết bao nhiêu tiền?","我们多少钱？","Wǒmen duōshao qián?",["我们","wǒmen"],["多少","duōshao"],["钱","qián"]],
+   ["Sủi cảo rất ngon, bạn nếm thử đi.","饺子很好吃，你尝尝。","Jiǎozi hěn hǎochī, nǐ chángchang.",["饺子","jiǎozi"],["很","hěn"],["好吃，","hǎochī,"],["你","nǐ"],["尝尝","chángchang"]],
+   ["Xin cho tôi một tờ khăn giấy.","请给我一张餐巾纸。","Qǐng gěi wǒ yì zhāng cānjīnzhǐ.",["请","qǐng"],["给我","gěi wǒ"],["一张","yì zhāng"],["餐巾纸","cānjīnzhǐ"]]]},
+ {kind:"Chọn câu trả lời phù hợp",make:([zh,py,...o])=>({type:"choice",prompt:`<span class="py big">${py}</span><span class="zh big">${zh}</span>`,opts:o}),
+  items:[["你们吃点儿什么？","Nǐmen chī diǎnr shénme?",["我要一碗面条儿。","Wǒ yào yì wǎn miàntiáor."],["我喝茶。","Wǒ hē chá."],["很好吃。","Hěn hǎochī."],["一共一百块。","Yígòng yìbǎi kuài."]],
+   ["喝点儿什么？","Hē diǎnr shénme?",["我喝奶茶。","Wǒ hē nǎichá."],["我要一碗米饭。","Wǒ yào yì wǎn mǐfàn."],["很好吃。","Hěn hǎochī."],["一共五十块。","Yígòng wǔshí kuài."]],
+   ["饺子好吃吗？","Jiǎozi hǎochī ma?",["很好吃，你尝尝。","Hěn hǎochī, nǐ chángchang."],["我喝可乐。","Wǒ hē kělè."],["一共三十块。","Yígòng sānshí kuài."],["请打包。","Qǐng dǎbāo."]],
+   ["服务员，结账！","Fúwùyuán, jiézhàng!",["好，一共一百块。","Hǎo, yígòng yìbǎi kuài."],["我要饺子。","Wǒ yào jiǎozi."],["很好吃。","Hěn hǎochī."],["我喝啤酒。","Wǒ hē píjiǔ."]],
+   ["这个菜，请打包。","Zhège cài, qǐng dǎbāo.",["好，还有哪个？","Hǎo, hái yǒu nǎge?"],["我喝茶。","Wǒ hē chá."],["不好吃。","Bù hǎochī."],["你们吃点儿什么？","Nǐmen chī diǎnr shénme?"]],
+   ["一共多少钱？","Yígòng duōshao qián?",["一共八十块。","Yígòng bāshí kuài."],["我要一碗面条儿。","Wǒ yào yì wǎn miàntiáor."],["很好吃。","Hěn hǎochī."],["请给我一个勺子。","Qǐng gěi wǒ yí ge sháozi."]],
+   ["有什么主食？","Yǒu shénme zhǔshí?",["有面条儿、米饭、饺子。","Yǒu miàntiáor, mǐfàn, jiǎozi."],["我喝啤酒。","Wǒ hē píjiǔ."],["很好吃。","Hěn hǎochī."],["一共二十块。","Yígòng èrshí kuài."]]]}];
+let Q=[],lastPick=[];
+function newRound(){Q=BANK.map((t,i)=>{let k;do{k=Math.random()*t.items.length|0}while(t.items.length>1&&k===lastPick[i]);lastPick[i]=k;return Object.assign({kind:t.kind},t.make(t.items[k]))})}
+const TIME=20;
+const screen=document.getElementById("screen");
+let t0=0,log=[],served=[],qi=0,left=0,tick=0,locked=false,picked=[],view=[];
+
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const both=(zh,py,cls="")=>`<span class="py ${cls}">${py}</span><span class="zh ${cls}">${zh}</span>`;
+let ac;function beep(fs){try{ac=ac||new AudioContext();let t=ac.currentTime;fs.forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2);t+=.13})}catch(e){}}
+
+// ---- dishes (simple shapes) ----
+const ART=[
+ `<ellipse cy="8" rx="44" ry="28" fill="#F49A9A"/><ellipse rx="42" ry="20" fill="#FFE8A3"/><path d="M-30-2q8-8 16 0t16 0 16 0 16 0M-28 8q8-8 16 0t16 0 16 0 14 0" stroke="#F2C14E" stroke-width="5" fill="none"/><path d="M30-38L-4 4M38-32L4 8" stroke="#B5523B" stroke-width="5"/>`,
+ `<ellipse cy="6" rx="50" ry="32" fill="#fff" stroke="#9fd8c0" stroke-width="5"/><path d="M-38 6q18-30 36 0zM2 2q18-30 36 0zM-18 22q18-30 36 0z" fill="#FFF6DE" stroke="#E8CFA0" stroke-width="3"/>`,
+ `<ellipse cy="8" rx="44" ry="28" fill="#fff" stroke="#F28B8B" stroke-width="5"/><ellipse cy="2" rx="36" ry="18" fill="#C0583F"/><rect x="-26" y="-10" width="16" height="13" rx="4" fill="#8E3B2A"/><rect x="-4" y="-14" width="16" height="13" rx="4" fill="#8E3B2A"/><rect x="12" y="-2" width="16" height="13" rx="4" fill="#8E3B2A"/><rect x="-14" y="4" width="16" height="13" rx="4" fill="#8E3B2A"/>`,
+ `<ellipse cy="8" rx="44" ry="28" fill="#8FD3B6"/><ellipse rx="38" ry="18" fill="#E8923F"/><rect x="-22" y="-9" width="11" height="9" rx="2" fill="#FFF3D6"/><rect x="4" y="-10" width="11" height="9" rx="2" fill="#FFF3D6"/><rect x="-6" y="2" width="11" height="9" rx="2" fill="#FFF3D6"/><rect x="16" y="0" width="11" height="9" rx="2" fill="#FFF3D6"/>`,
+ `<path d="M-24-34h48l-6 66h-36z" fill="#E7C29A"/><rect x="-28" y="-40" width="56" height="10" rx="5" fill="#F7C6C6"/><path d="M8-40l10-28" stroke="#F28B8B" stroke-width="7"/><circle cx="-9" cy="20" r="5" fill="#5B3A2E"/><circle cx="2" cy="24" r="5" fill="#5B3A2E"/><circle cx="11" cy="18" r="5" fill="#5B3A2E"/>`];
+const SPOTS=[[300,82],[468,168],[395,262],[205,262],[132,168]];
+function stripHTML(){
+ return `<div id="strip"><span class="lbl">Món đã lên ${served.length}/5</span>${DISHES.map((d,i)=>`<div class="dsh ${served.includes(i)?"on":""}" id="s${i}"><span class="n">${i+1}</span><svg viewBox="-55 -48 110 96" aria-hidden="true">${ART[i]}</svg><small>${d[1]}</small></div>`).join("")}<div id="toast"></div></div>`;
+}
+
+// ---- cover: five-star restaurant ----
+function cover(){
+ clearInterval(tick);served=[];
+ screen.innerHTML=`<div id="cover">
+  <svg viewBox="0 0 360 420" aria-label="Nhà hàng 好好吃饭饭馆儿">
+   <rect x="30" y="120" width="300" height="290" fill="#FFF3C2" stroke="#E8CFA0" stroke-width="4"/>
+   <path d="M20 120h320l-20-50H40z" fill="#F28B8B"/>
+   ${[0,1,2,3,4,5,6,7].map(k=>`<path d="M${20+k*40} 120a20 16 0 0 0 40 0z" fill="${k%2?"#fff":"#F28B8B"}"/>`).join("")}
+   <rect x="55" y="10" width="250" height="62" rx="12" fill="#5B4545"/>
+   <text x="180" y="42" text-anchor="middle" font-size="20" font-weight="700" fill="#FFD66B" font-family="Calibri,Arial">hǎohǎo chīfàn fànguǎnr</text>
+   <text x="180" y="64" text-anchor="middle" font-size="18" fill="#fff" font-family="SimSun,serif">好好吃饭饭馆儿</text>
+   <text x="180" y="100" text-anchor="middle" font-size="22" fill="#F5B700">★★★★★</text>
+   <rect x="140" y="250" width="80" height="160" rx="6" fill="#8FD3B6"/><circle cx="208" cy="330" r="5" fill="#fff"/>
+   <rect x="55" y="170" width="70" height="70" rx="8" fill="#DDF3E8" stroke="#fff" stroke-width="4"/>
+   <rect x="235" y="170" width="70" height="70" rx="8" fill="#DDF3E8" stroke="#fff" stroke-width="4"/>
+   <g transform="translate(90 205) scale(.55)">${ART[0]}</g><g transform="translate(270 208) scale(.55)">${ART[4]}</g>
+   <path d="M60 140v14M300 140v14" stroke="#B5523B" stroke-width="3"/><ellipse cx="60" cy="166" rx="12" ry="14" fill="#E06666"/><ellipse cx="300" cy="166" rx="12" ry="14" fill="#E06666"/>
+   <rect x="20" y="405" width="320" height="10" rx="5" fill="#E8CFA0"/>
+  </svg>
+  <div class="txt">
+   <div class="stars">★★★★★</div>
+   <div><span class="py" style="font-size:34px">Huānyíng guānglín!</span><br><span class="zh" style="font-size:28px">欢迎光临！</span></div>
+   <div style="margin:8px 0"><span class="py" style="font-size:24px">Jīntiān xīnkǔ le, jìde hǎohǎo chīfàn!</span><br><span class="zh" style="font-size:21px">今天辛苦了，记得好好吃饭！</span></div><h2>Hôm nay vất vả rồi,<br>ăn gì ngon nhé!</h2>
+   <p>Trả lời đúng 1 câu → lên 1 món.<br>Đủ 5 câu → dọn bàn ra ăn!</p>
+   <p style="color:var(--soft)">5 câu · mỗi câu 20 giây · phím 1–4 để chọn</p>
+   <div class="row"><button class="btn" id="go">Vào nhà hàng ▶</button></div>
+  </div></div>`;
+ document.getElementById("go").onclick=()=>{beep([523]);newRound();log=[];ask(0)};
+}
+
+// ---- question ----
+function ask(i){
+ qi=i;locked=false;picked=[];
+ const q=Q[i];
+ let body;
+ if(q.type==="choice"){
+  view=shuffle([0,1,2,3]);
+  body=`<div class="opts">${view.map((k,n)=>{const o=q.opts[k];return `<button class="opt${o[1]&&o[0].length<=3?" short":""}" data-k="${k}">${o[1]?both(o[0],o[1]):`<span class="vi">${o[0]}</span>`}</button>`}).join("")}</div>`;
+ }else{
+  view=shuffle(q.tiles.map((_,k)=>k));
+  body=`<div class="build" id="build"></div><div class="tiles">${view.map(k=>`<button class="tile" data-k="${k}">${both(...q.tiles[k])}</button>`).join("")}</div>
+   <div class="row"><button class="btn" id="check">Kiểm tra ✔</button><button class="btn alt" id="reset">Xếp lại ↺</button></div>`;
+ }
+ screen.innerHTML=`${stripHTML()}
+  <div id="card"><div class="top"><span class="tag">Câu ${i+1}/5</span><span class="kind">${q.kind}</span></div>
+  <div class="timer"><div class="bar" id="bar"><i id="fill"></i></div><span class="sec" id="sec">${TIME}</span></div>
+  <div class="prompt">${q.prompt}</div>${body}<div class="fb" id="fb"></div></div>`;
+ if(q.type==="choice") screen.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(locked)return;if(+b.dataset.k)b.classList.add("no");finish(+b.dataset.k===0,false,+b.dataset.k)});
+ else{
+  screen.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{if(locked)return;picked.push(+b.dataset.k);b.classList.add("used");drawBuild()});
+  document.getElementById("build").onclick=e=>{const t=e.target.closest("[data-p]");if(!t||locked)return;const k=picked.splice(+t.dataset.p,1)[0];screen.querySelector(`.tiles [data-k="${k}"]`).classList.remove("used");drawBuild()};
+  document.getElementById("reset").onclick=()=>{if(locked)return;picked=[];screen.querySelectorAll(".tile").forEach(t=>t.classList.remove("used"));drawBuild()};
+  document.getElementById("check").onclick=()=>{if(locked)return;if(picked.length<q.tiles.length){document.getElementById("fb").innerHTML=`<div class="msg bad">Chưa xếp hết thẻ!</div>`;return}finish(picked.every((k,n)=>k===n))};
+ }
+ left=TIME;clearInterval(tick);t0=Date.now();
+ const fill=document.getElementById("fill");
+ tick=setInterval(()=>{left--;document.getElementById("sec").textContent=left;fill.style.width=(left/TIME*100)+"%";
+  if(left<=5)document.getElementById("bar").classList.add("low");if(left<=0)finish(false,true)},1000);
+}
+function drawBuild(){const q=Q[qi];document.getElementById("build").innerHTML=picked.map((k,p)=>`<button class="tile" data-p="${p}">${both(...q.tiles[k])}</button>`).join("")}
+function finish(ok,timeout,pick){
+ if(locked)return;locked=true;clearInterval(tick);
+ const q=Q[qi],d=DISHES[qi],last=qi===4;
+ const used=timeout?TIME:Math.min(TIME,Math.round((Date.now()-t0)/100)/10);
+ const txt=o=>o[1]?`<span class="py">${o[1]}</span> <span class="zh">${o[0]}</span>`:o[0];
+ const right=q.type==="choice"?txt(q.opts[0]):txt(q.full);
+ const mine=timeout?"Hết giờ":q.type==="choice"?txt(q.opts[pick]):txt([picked.map(k=>q.tiles[k][0]).join(""),picked.map(k=>q.tiles[k][1]).join(" ")]);
+ log.push({ok,used,kind:q.kind,prompt:q.prompt.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim(),right,mine,pts:ok?10+left:0});
+ if(q.type==="choice")screen.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.dataset.k==="0")b.classList.add("ok")});
+ else{document.getElementById("build").classList.add(ok?"ok":"no");screen.querySelectorAll(".tile").forEach(t=>t.disabled=true);
+  if(!ok){picked=q.tiles.map((_,k)=>k);drawBuild()}}
+ if(ok){served.push(qi);document.getElementById("s"+qi).classList.add("on");document.querySelector("#strip .lbl").textContent="Món đã lên "+served.length+"/5";
+  const t=document.getElementById("toast");t.innerHTML=`Lên món: <span class="py">${d[1]}</span> <span class="zh">${d[0]}</span> · ${d[2]}`;t.style.display="block";beep([660,880,1175])}
+ else beep([300,220]);
+ document.getElementById("fb").innerHTML=`<div class="msg ${ok?"good":"bad"}">${ok?"Đúng rồi! Lên món "+d[2]+"!":timeout?"Hết giờ! Món này chưa lên.":"Chưa đúng! Món này chưa lên."}</div>
+  <div class="row"><button class="btn" id="next">${last?"Dọn bàn ▶":"Câu tiếp ▶"}</button></div>`;
+ document.getElementById("next").onclick=()=>last?end():ask(qi+1);
+}
+const KEY="xiaguanzi-board";
+const loadBoard=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const saveBoard=b=>{try{localStorage.setItem(KEY,JSON.stringify(b))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+function boardHTML(hl){
+ const b=loadBoard();
+ if(!b.length)return `<p class="muted">Chưa có ai. Lưu điểm để lên bảng!</p>`;
+ return `<ol class="rank">${b.slice(0,10).map((r,i)=>`<li class="${r.id===hl?"me":""}"><b>${i+1}</b><span class="nm">${esc(r.name)}</span><span>${r.score} đ</span><span class="muted">${r.time}s</span></li>`).join("")}</ol>`;
+}
+function end(){
+ const n=served.length,score=log.reduce((a,r)=>a+r.pts,0),time=Math.round(log.reduce((a,r)=>a+r.used,0)*10)/10,wrong=log.filter(r=>!r.ok);
+ screen.innerHTML=`${stripHTML()}
+  <div id="card" class="endcard">
+   <div class="endtop"><div><span class="py" style="font-size:30px">Qǐng màn yòng!</span> <span class="zh" style="font-size:26px;color:var(--pink)">请慢用！</span><div style="font-weight:700">Chúc quý khách dùng ngon miệng!</div></div></div>
+   <div class="stats"><div><b>${score}</b>Điểm</div><div><b>${n}/5</b>Câu đúng</div><div><b>${time}s</b>Thời gian</div></div>
+   <div class="cols">
+    <div><h3>Lỗi sai</h3><div class="list">${wrong.length?wrong.map(r=>`<div class="err"><div class="muted">${r.kind}: ${esc(r.prompt)}</div><div>✘ ${r.mine}</div><div class="good">✔ ${r.right}</div></div>`).join(""):`<p class="good" style="font-weight:700">Không sai câu nào. Tuyệt vời!</p>`}</div></div>
+    <div><h3>Bảng xếp hạng</h3><div class="list" id="board">${boardHTML()}</div></div>
+   </div>
+   <div class="row save"><input id="nm" maxlength="20" placeholder="Tên người chơi / đội" aria-label="Tên người chơi"><button class="btn" id="save">Lưu điểm</button><button class="btn alt" id="again">Chơi lại ↺</button><button class="btn alt" id="clr">Xóa bảng xếp hạng</button></div>
+  </div>`;
+ document.getElementById("again").onclick=cover;
+ const save=document.getElementById("save");
+ save.onclick=()=>{const name=document.getElementById("nm").value.trim()||"Khách";const id=Date.now();
+  const b=loadBoard();b.push({id,name,score,time});b.sort((x,y)=>y.score-x.score||x.time-y.time);saveBoard(b.slice(0,50));
+  document.getElementById("board").innerHTML=boardHTML(id);save.disabled=true;save.textContent="Đã lưu ✔"};
+ const clr=document.getElementById("clr");let armed=0;
+ clr.onclick=()=>{if(!armed){armed=setTimeout(()=>{armed=0;clr.textContent="Xóa bảng xếp hạng"},3000);clr.textContent="Bấm lần nữa để xóa";return}
+  clearTimeout(armed);armed=0;saveBoard([]);document.getElementById("board").innerHTML=boardHTML();clr.textContent="Đã xóa ✔"};
+ if(n)beep([523,659,784,1047]);
+}
+addEventListener("keydown",e=>{const n=+e.key;if(!locked&&n>=1&&n<=4)screen.querySelectorAll(".opt")[n-1]?.click()});
+document.getElementById("fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+cover();
+}
+</script>
+</body>
+</html>
